@@ -3,304 +3,295 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CUPA · كوبا — المنيو والفروع والمواعيد</title>
-<meta name="description" content="كوبا CUPA — المنيو، فرع الكوربة وفرع مدينة نصر، والمواعيد من ٨ الصبح لـ ١ بالليل.">
-<meta name="theme-color" content="#1E2B22">
+<title>CUPA · كوبا — منيو، فروع، ومواعيد</title>
+<meta name="description" content="كوبا CUPA — المنيو، فرع الكوربة وفرع مدينة نصر، المواعيد من ٨ الصبح لـ ١ بالليل، وتقييم على جوجل.">
+<meta name="theme-color" content="#05130d">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Cormorant+Garamond:wght@300;400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&family=Montserrat:ital,wght@0,600;0,800;1,900&display=swap" rel="stylesheet">
 <style>
   :root{
-    --paper:#F8F2E7;
-    --paper-2:#F2E9DA;
-    --ink:#1E2B22;
-    --ink-soft:#4A5A4E;
-    --accent:#B4643C;
-    --line:rgba(30,43,34,.14);
-    --radius:20px;
-    --shadow:0 18px 40px -24px rgba(30,43,34,.45);
+    --bg:#05130d;
+    --card:#0c2318;
+    --card-2:#11301f;
+    --cream:#f4eee2;
+    --muted:#a3b8aa;
+    --green:#38d17a;
+    --green-2:#1fbf66;
+    --gold:#e8b64c;
+    --line:rgba(56,209,122,.22);
+    color-scheme:dark;
   }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  html,body{margin:0;padding:0}
+  *,*::before,*::after{box-sizing:border-box}
+  html{background:var(--bg);-webkit-text-size-adjust:100%;scroll-behavior:smooth}
   body{
-    background:var(--paper);
-    color:var(--ink);
-    font-family:"Cairo","Segoe UI",system-ui,-apple-system,sans-serif;
-    line-height:1.7;
-    -webkit-font-smoothing:antialiased;
+    margin:0;min-height:100vh;color:var(--cream);
+    font-family:'Cairo',Tahoma,Arial,sans-serif;font-size:17px;line-height:1.6;
+    background:
+      radial-gradient(ellipse 95% 48% at 50% -10%,rgba(56,209,122,.26),transparent 62%),
+      radial-gradient(ellipse 70% 35% at 50% 3%,rgba(56,209,122,.10),transparent 66%),
+      var(--bg);
+    background-repeat:no-repeat;
+    overflow-x:hidden;
   }
-  .wrap{max-width:680px;margin:0 auto;padding:0 20px 56px}
+  main{max-width:480px;margin:0 auto;padding:26px 18px 44px;text-align:center}
 
-  .hero{
-    position:relative;
-    padding:44px 20px 36px;
-    text-align:center;
-    overflow:hidden;
-    background:radial-gradient(120% 90% at 50% -20%, #FDF8EE 0%, #F3E8D6 52%, #EADCC6 100%);
-    border-bottom:1px solid var(--line);
+  .mark{width:96px;height:96px;margin:0 auto 8px;display:block;filter:drop-shadow(0 14px 28px rgba(0,0,0,.55))}
+  h1{
+    margin:0;font-family:'Montserrat','Cairo',Arial,sans-serif;
+    font-size:clamp(34px,11vw,44px);font-weight:900;font-style:italic;
+    letter-spacing:.06em;line-height:1;direction:ltr;
   }
-  .hero::after{
-    content:"";
-    position:absolute;inset:0;
-    background-image:radial-gradient(rgba(30,43,34,.055) 1px, transparent 1px);
-    background-size:14px 14px;
-    opacity:.55;
-    pointer-events:none;
+  h1 span{color:var(--green)}
+  .tag{
+    margin:8px 0 0;color:var(--muted);font-family:'Montserrat',Arial,sans-serif;
+    font-size:11px;letter-spacing:4.5px;font-weight:600;
   }
-  .hero > *{position:relative;z-index:1}
-  .mark{width:64px;height:64px;margin:0 auto 14px;display:block}
-  .brand-latin{
-    display:block;
-    font-family:"Cormorant Garamond",Georgia,serif;
-    font-weight:600;
-    font-size:clamp(52px,17vw,76px);
-    letter-spacing:.16em;
-    line-height:1;
-    margin-right:-.16em;
-  }
-  .brand-ar{
-    display:block;
-    font-size:15px;
-    letter-spacing:.42em;
-    margin-right:-.42em;
-    color:var(--ink-soft);
-    margin-top:6px;
-  }
-  .rule{width:46px;height:1px;background:var(--accent);margin:20px auto;opacity:.8}
-  .tagline{font-size:15px;color:var(--ink-soft);margin:0 auto;max-width:26ch}
+  .sub{margin:10px 0 16px;color:#cfdcd2;font-size:14.5px;font-weight:600}
+  .sub i{color:var(--green);font-style:normal;margin:0 6px}
   .status{
     display:inline-flex;align-items:center;gap:8px;
-    margin-top:18px;
-    padding:7px 15px;
+    padding:7px 15px;border:1px solid var(--line);border-radius:999px;
+    background:rgba(12,35,24,.75);font-size:13px;font-weight:700;
+  }
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px rgba(56,209,122,.18)}
+  .status.closed .dot{background:#e2705f;box-shadow:0 0 0 3px rgba(226,112,95,.18)}
+
+  .review{
+    margin:22px 0 4px;padding:20px 16px 16px;border-radius:20px;
+    background:linear-gradient(180deg,var(--card-2),var(--card));
     border:1px solid var(--line);
-    border-radius:999px;
-    background:rgba(255,255,255,.55);
-    font-size:13px;font-weight:600;
+    box-shadow:0 22px 40px -30px #000;
   }
-  .dot{width:8px;height:8px;border-radius:50%;background:#3E8E5A;box-shadow:0 0 0 3px rgba(62,142,90,.16)}
-  .status.closed .dot{background:#B4453C;box-shadow:0 0 0 3px rgba(180,69,60,.16)}
+  .eyebrow{
+    font-family:'Montserrat',Arial,sans-serif;font-size:10.5px;font-weight:800;
+    letter-spacing:2.4px;color:var(--green);line-height:1.7;
+  }
+  .stars{margin:10px 0 2px;font-size:26px;letter-spacing:5px;color:var(--gold);line-height:1}
+  .score{font-size:12.5px;color:var(--muted);margin-bottom:14px}
 
-  .btn{
-    display:flex;align-items:center;justify-content:space-between;gap:14px;
-    width:100%;
-    min-height:64px;
-    padding:16px 20px;
-    border-radius:var(--radius);
-    text-decoration:none;
-    font-family:inherit;
-    font-size:17px;
-    font-weight:800;
-    border:1px solid transparent;
-    cursor:pointer;
-    transition:transform .16s ease, box-shadow .16s ease;
-    -webkit-tap-highlight-color:transparent;
+  a.link,button.link{
+    display:flex;align-items:center;gap:13px;width:100%;
+    background:linear-gradient(180deg,var(--card-2),var(--card));
+    border:1px solid var(--line);border-inline-start:4px solid var(--green);
+    border-radius:16px;padding:13px 15px;margin:0 0 11px;
+    color:var(--cream);text-decoration:none;font:inherit;font-weight:700;font-size:16.5px;
+    text-align:start;cursor:pointer;
+    transition:transform .15s ease,background .15s ease,border-color .15s ease;
+    box-shadow:0 12px 24px -20px #000;
   }
-  .btn:active{transform:scale(.985)}
-  .btn .chev{font-size:18px;opacity:.6;font-weight:400}
-  .btn-primary{background:var(--ink);color:#FBF6EC;box-shadow:var(--shadow);margin-top:26px}
-  .btn-primary .hint{display:block;font-size:12px;font-weight:600;opacity:.72;letter-spacing:.02em}
-  .btn-outline{background:#fff;color:var(--ink);border-color:var(--line)}
-  .btn-outline .label{font-weight:800}
-  .btn-soft{background:var(--paper-2);color:var(--ink);border-color:var(--line)}
+  a.link:hover,a.link:focus-visible,button.link:hover,button.link:focus-visible{
+    transform:translateY(-2px);background:#142c1e;border-color:var(--green-2);outline:none;
+  }
+  a.link:active,button.link:active{transform:scale(.985)}
+  .ic{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;flex:none;background:#08180f;border:1px solid rgba(56,209,122,.14)}
+  .ic svg{width:23px;height:23px;display:block}
+  .lbl{display:flex;flex-direction:column;gap:1px;line-height:1.35;min-width:0;text-align:start}
+  .lbl b{font-weight:800}
+  .lbl small{color:var(--muted);font-size:12.5px;font-weight:600}
+  .go{margin-inline-start:auto;color:var(--green);font-weight:900;font-size:19px;line-height:1}
 
-  section{margin-top:40px}
-  .label{
-    display:flex;align-items:center;gap:12px;
-    font-size:12px;font-weight:800;letter-spacing:.24em;
-    color:var(--ink-soft);
-    margin-bottom:16px;
+  .follow{display:flex;gap:10px;margin-top:4px}
+  .follow a{
+    flex:1;display:flex;align-items:center;justify-content:center;gap:8px;
+    padding:12px 10px;border-radius:14px;text-decoration:none;
+    background:#08180f;border:1px solid rgba(56,209,122,.2);
+    color:var(--cream);font-weight:800;font-size:14.5px;
   }
-  .label::after{content:"";flex:1;height:1px;background:var(--line)}
+  .follow a:active{transform:scale(.98)}
+  .follow .h{display:block;font-size:11px;font-weight:600;color:var(--muted);direction:ltr}
+
+  .grp-label{
+    display:flex;align-items:center;gap:10px;margin:24px 0 12px;
+    font-family:'Montserrat',Arial,sans-serif;
+    font-size:11.5px;font-weight:800;letter-spacing:2.6px;color:var(--green);
+    text-transform:uppercase;
+  }
+  .grp-label::after{content:"";flex:1;height:1px;background:var(--line)}
 
   .branch{
-    background:#fff;
-    border:1px solid var(--line);
-    border-radius:var(--radius);
-    padding:20px;
-    margin-bottom:14px;
+    background:linear-gradient(180deg,var(--card-2),var(--card));
+    border:1px solid var(--line);border-radius:16px;
+    padding:14px 15px;margin-bottom:11px;text-align:start;
   }
-  .branch h3{margin:0 0 4px;font-size:19px;font-weight:800;letter-spacing:-.01em}
-  .branch p{margin:0 0 16px;font-size:14.5px;color:var(--ink-soft);line-height:1.65}
-  .branch .btn{min-height:52px;font-size:15px;padding:12px 18px;border-radius:14px}
+  .branch h3{margin:0;font-size:16.5px;font-weight:800}
+  .branch p{margin:2px 0 11px;color:var(--muted);font-size:13px;line-height:1.55}
+  .brow{display:flex;gap:8px}
+  .brow a{
+    flex:1;text-align:center;text-decoration:none;font-size:13.5px;font-weight:800;
+    padding:10px 8px;border-radius:11px;border:1px solid rgba(56,209,122,.28);
+    color:var(--cream);background:#08180f;
+  }
+  .brow a.map{color:var(--green)}
+  .brow a:active{transform:scale(.98)}
 
-  .hours-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px 20px}
+  .hours{
+    background:linear-gradient(180deg,var(--card-2),var(--card));
+    border:1px solid var(--line);border-radius:16px;padding:18px 16px;
+  }
   .hours-big{
-    display:flex;align-items:center;justify-content:center;gap:14px;
-    font-size:clamp(24px,7vw,30px);font-weight:800;
-    font-variant-numeric:tabular-nums;
-    letter-spacing:-.01em;
+    display:flex;align-items:center;justify-content:center;gap:12px;
+    font-family:'Montserrat','Cairo',Arial,sans-serif;
+    font-size:clamp(22px,6.6vw,27px);font-weight:800;font-variant-numeric:tabular-nums;
   }
-  .hours-big i{font-style:normal;color:var(--accent);font-weight:400;font-size:.8em}
-  .hours-sub{text-align:center;font-size:13.5px;color:var(--ink-soft);margin-top:8px}
+  .hours-big i{font-style:normal;color:var(--green);font-weight:600;font-size:.85em}
+  .hours-sub{text-align:center;color:var(--muted);font-size:13px;margin-top:6px}
 
-  .note{font-size:13.5px;color:var(--ink-soft);margin:14px 0 0;line-height:1.7}
-
-  footer{
-    margin-top:46px;
-    padding-top:22px;
-    border-top:1px solid var(--line);
-    text-align:center;
-    font-size:12.5px;
-    color:var(--ink-soft);
+  .menu-wrap{margin-top:6px;display:flex;flex-direction:column;gap:12px}
+  .menu-wrap img{
+    width:100%;height:auto;display:block;border-radius:16px;
+    border:1px solid var(--line);background:#0a1c13;
+    box-shadow:0 16px 30px -26px #000;
   }
-  footer .f-latin{
-    font-family:"Cormorant Garamond",Georgia,serif;
-    font-size:16px;letter-spacing:.28em;color:var(--ink);display:block;margin-bottom:4px;
+  .menu-alt{font-size:12.5px;color:var(--muted);margin:12px 0 0}
+  .menu-alt a{color:var(--green);font-weight:700;text-decoration:none;border-bottom:1px solid rgba(56,209,122,.35)}
+
+  footer{margin-top:30px;color:var(--muted);font-size:12.5px;line-height:1.9}
+  footer .f-latin{font-family:'Montserrat',Arial,sans-serif;font-size:13px;letter-spacing:3.6px;color:var(--cream);display:block;margin-bottom:2px}
+  .scan{
+    display:inline-flex;align-items:center;gap:7px;margin-top:12px;
+    padding:6px 13px;border-radius:999px;border:1px dashed rgba(56,209,122,.4);
+    font-family:'Montserrat',Arial,sans-serif;font-size:10px;letter-spacing:2px;color:var(--green);
   }
   .toast{
     position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);
-    background:var(--ink);color:#FBF6EC;
-    padding:11px 18px;border-radius:999px;font-size:13.5px;font-weight:600;
+    background:var(--green);color:#05130d;
+    padding:11px 18px;border-radius:999px;font-size:13.5px;font-weight:800;
     opacity:0;pointer-events:none;transition:opacity .2s ease, transform .2s ease;
     z-index:9;
   }
   .toast.show{opacity:1;transform:translate(-50%,0)}
-
-  .btn-review{background:#fff;color:var(--ink);border-color:var(--line);margin-top:12px;box-shadow:none}
-  .btn-review .hint{display:block;font-size:12px;font-weight:600;color:var(--ink-soft);letter-spacing:.02em}
-  .btn-review .star{color:var(--accent);font-size:17px}
-  .review-link{display:inline-block;margin-top:12px;font-size:13.5px;font-weight:700;color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(180,100,60,.35);padding-bottom:1px}
-  .social .sub{display:block;direction:ltr;unicode-bidi:isolate;text-align:right;font-size:12.5px;font-weight:400;color:var(--ink-soft);margin-top:2px}
-  .social + .social{margin-top:10px}
-  .menu-grid{display:flex;flex-direction:column;gap:14px}
-  .menu-grid img{width:100%;height:auto;display:block;border-radius:16px;border:1px solid var(--line);background:#fff;box-shadow:0 10px 24px -20px rgba(30,43,34,.5)}
-  .menu-alt{margin-top:16px;font-size:13.5px;color:var(--ink-soft)}
-  .menu-alt a{color:var(--accent);font-weight:700;text-decoration:none;border-bottom:1px solid rgba(180,100,60,.35)}
-
-
 </style>
 </head>
 <body>
+<main>
 
-<header class="hero">
   <svg class="mark" viewBox="0 0 64 64" aria-hidden="true">
-    <circle cx="32" cy="32" r="30" fill="none" stroke="#1E2B22" stroke-width="1.2" opacity=".55"/>
-    <path d="M20 26h20v10a8 8 0 0 1-8 8h-4a8 8 0 0 1-8-8V26z" fill="none" stroke="#B4643C" stroke-width="1.8" stroke-linejoin="round"/>
-    <path d="M40 29h3.5a4.5 4.5 0 0 1 0 9H40" fill="none" stroke="#B4643C" stroke-width="1.8" stroke-linecap="round"/>
-    <path d="M26 20c0-2 2-2 2-4M32 20c0-2 2-2 2-4" fill="none" stroke="#1E2B22" stroke-width="1.6" stroke-linecap="round" opacity=".7"/>
+    <circle cx="32" cy="32" r="30.2" fill="none" stroke="#38d17a" stroke-width="1.1" opacity=".55"/>
+    <path d="M20 26h20v10a8 8 0 0 1-8 8h-4a8 8 0 0 1-8-8V26z" fill="none" stroke="#f4eee2" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M40 29h3.5a4.5 4.5 0 0 1 0 9H40" fill="none" stroke="#f4eee2" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M26 20c0-2 2-2 2-4M32 20c0-2 2-2 2-4" fill="none" stroke="#38d17a" stroke-width="1.6" stroke-linecap="round"/>
   </svg>
-  <span class="brand-latin">CUPA</span>
-  <span class="brand-ar">كوبا</span>
-  <div class="rule"></div>
-  <p class="tagline">المنيو، الفروع، والمواعيد، كل حاجة في صفحة واحدة.</p>
-  <div class="status" id="status"><span class="dot"></span><span id="statusText">بيانات المواعيد</span></div>
-  <a class="btn btn-primary" href="#menu">
-    <span>المنيو<span class="hint">شوف منيو كوبا كامل</span></span>
-    <span class="chev">&#8598;</span>
-  </a>
-  <a class="btn btn-review" href="https://search.google.com/local/writereview?placeid=ChIJW5CtUAA_WBQRpX106Tmq8iY" target="_blank" rel="noopener">
-    <span>قيّمنا على جوجل<span class="hint">تقييمك بيفرق معانا</span></span>
-    <span class="star">&#9733;</span>
-  </a>
-</header>
 
-<div class="wrap">
+  <h1>CUPA<span>.</span></h1>
+  <p class="tag">SPECIALTY COFFEE</p>
+  <p class="sub">كوربة <i>·</i> مدينة نصر <i>·</i> القاهرة</p>
+  <div class="status" id="status"><span class="dot"></span><span id="statusText">المواعيد</span></div>
 
-  <section id="menu">
-    <div class="label">المنيو</div>
-    <div class="menu-grid">
-      <img src="https://lh3.googleusercontent.com/d/12gLLBeiKv-SFB8K8qKOhMkFJGuRK6bfp=w1200" alt="صفحة 1 من منيو كوبا" loading="lazy" width="1200" height="1800">
-      <img src="https://lh3.googleusercontent.com/d/1cP8HGvsLN8bPkqtgbhiMaibuYmvGXP2i=w1200" alt="صفحة 2 من منيو كوبا" loading="lazy" width="1200" height="1800">
-      <img src="https://lh3.googleusercontent.com/d/1O6q9xxK0wjMWtIZVZ49g0IPpOG9Jpc2y=w1200" alt="صفحة 3 من منيو كوبا" loading="lazy" width="1200" height="1800">
-      <img src="https://lh3.googleusercontent.com/d/1dCbj4M7mE6QNuptcL2eFDPqqkrebXia3=w1200" alt="صفحة 4 من منيو كوبا" loading="lazy" width="1200" height="1800">
-      <img src="https://lh3.googleusercontent.com/d/1vkUPkFeI8rIVBql_Lm2IzDUj47AfYVuU=w1200" alt="صفحة 5 من منيو كوبا" loading="lazy" width="1200" height="1800">
-      <img src="https://lh3.googleusercontent.com/d/1lKdIHkCOO2UTUgK64dwbBeEDbG8LzSkd=w1200" alt="صفحة 6 من منيو كوبا" loading="lazy" width="1200" height="1800">
-      <img src="https://lh3.googleusercontent.com/d/1Zohr5Fu-shmuHgCILNI-3HJ6S2eQXZmP=w1200" alt="صفحة 7 من منيو كوبا" loading="lazy" width="1200" height="1800">
-      <img src="https://lh3.googleusercontent.com/d/1ZDtRe6uZm9kvfbR8JH0bNWaCCOU_wn4K=w1200" alt="صفحة 8 من منيو كوبا" loading="lazy" width="1200" height="1800">
-      <img src="https://lh3.googleusercontent.com/d/1WYilrhGXR_obsmMluKNECQ1Y4sfOA6WT=w1200" alt="صفحة 9 من منيو كوبا" loading="lazy" width="1200" height="1800">
-      <img src="https://lh3.googleusercontent.com/d/1WPkVVfP25LJ_OZ1Cu-cb4aJX0xcqG-ch=w1200" alt="صفحة 10 من منيو كوبا" loading="lazy" width="1200" height="1800">
-      <img src="https://lh3.googleusercontent.com/d/1xLSCIKNt5pd1RA_Pk1NAPlT18alhjQSS=w1200" alt="صفحة 11 من منيو كوبا" loading="lazy" width="1200" height="1800">
-      <img src="https://lh3.googleusercontent.com/d/1daOUfluRH96nXhqbK8CqFjlT9zx9A6Kw=w1200" alt="صفحة 12 من منيو كوبا" loading="lazy" width="1200" height="1800">
-      <img src="https://lh3.googleusercontent.com/d/1Lj1giu_fNg-b9xNZLZQFCOj56L2SfXSA=w1200" alt="صفحة 13 من منيو كوبا" loading="lazy" width="1200" height="1800">
-      <img src="https://lh3.googleusercontent.com/d/1XajtXVkFirEX5aJiNWG71sfYV55u-zY-=w1200" alt="صفحة 14 من منيو كوبا" loading="lazy" width="1200" height="1800">
-    </div>
-    <p class="menu-alt">أو افتح <a href="https://drive.google.com/file/d/15aD5I2a8PdfydgZztRl_s0RkN8Z1oFih/view?usp=sharing" target="_blank" rel="noopener">المنيو PDF</a>.</p>
-  </section>
+  <section class="review">
+    <div class="eyebrow">LEAVE US A REVIEW &amp; FOLLOW US ONLINE</div>
+    <div class="stars" aria-label="خمس نجوم">★★★★★</div>
+    <div class="score">٤.٨ من ٥ على جوجل · ٨٧٨ تقييم</div>
 
-  <section>
-    <div class="label">الفروع</div>
-
-    <div class="branch">
-      <h3>فرع الكوربة</h3>
-      <p>٩ شارع الصومال، الكوربة، مصر الجديدة، القاهرة</p>
-      <a class="btn btn-outline" href="https://maps.app.goo.gl/b5msSJs6fVeHuxrM6" target="_blank" rel="noopener">
-        <span class="label">افتح الموقع على الخريطة</span>
-        <span class="chev">&#8598;</span>
-      </a>
-      <a class="review-link" href="https://search.google.com/local/writereview?placeid=ChIJW5CtUAA_WBQRpX106Tmq8iY" target="_blank" rel="noopener">قيّم فرع الكوربة على جوجل &#9733;</a>
-    </div>
-
-    <div class="branch">
-      <h3>فرع مدينة نصر</h3>
-      <p>مول ذا جاردين، الحديقة الدولية، عباس العقاد، مدينة نصر، القاهرة</p>
-      <a class="btn btn-outline" href="https://maps.app.goo.gl/qAWGWrRzx8nsUGed8" target="_blank" rel="noopener">
-        <span class="label">افتح الموقع على الخريطة</span>
-        <span class="chev">&#8598;</span>
-      </a>
-      <a class="review-link" href="https://search.google.com/local/writereview?placeid=ChIJoXVQwx4_WBQRY0JB-JhWa-Q" target="_blank" rel="noopener">قيّم فرع مدينة نصر على جوجل &#9733;</a>
-    </div>
-  </section>
-
-  <section>
-    <div class="label">المواعيد</div>
-    <div class="hours-card">
-      <div class="hours-big"><span>٨:٠٠ ص</span><i>&#8211;</i><span>١:٠٠ ص</span></div>
-      <div class="hours-sub">كل أيام الأسبوع · بتوقيت القاهرة</div>
-    </div>
-  </section>
-
-  <section>
-    <div class="label">تابعنا</div>
-    <a class="btn btn-outline social" href="https://www.instagram.com/cupa.egypt/" target="_blank" rel="noopener">
-      <span><span class="label">إنستجرام</span><span class="sub">@cupa.egypt</span></span>
-      <span class="chev">&#8598;</span>
+    <a class="link" href="https://search.google.com/local/writereview?placeid=ChIJW5CtUAA_WBQRpX106Tmq8iY" target="_blank" rel="noopener">
+      <span class="ic">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/><path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09C6.22 6.86 8.87 4.75 12 4.75z"/></svg>
+      </span>
+      <span class="lbl"><b>قيّمنا على جوجل</b><small>قولنا رأيك على فرع الكوربة</small></span>
+      <span class="go">←</span>
     </a>
-    <a class="btn btn-outline social" href="https://www.tiktok.com/@cupa.egypt" target="_blank" rel="noopener">
-      <span><span class="label">تيك توك</span><span class="sub">@cupa.egypt</span></span>
-      <span class="chev">&#8598;</span>
-    </a>
+
+    <div class="follow">
+      <a href="https://www.instagram.com/cupa.egypt/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="#38d17a" stroke-width="1.9" aria-hidden="true"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5.2"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.2" cy="6.8" r="1.1" fill="#38d17a" stroke="none"/></svg>
+        <span>إنستجرام<span class="h">@cupa.egypt</span></span>
+      </a>
+      <a href="https://www.tiktok.com/@cupa.egypt" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="#38d17a" aria-hidden="true"><path d="M16.6 2h-2.9v13.1a2.6 2.6 0 1 1-2.1-2.55V9.6a5.6 5.6 0 1 0 5 5.57V8.9a6.4 6.4 0 0 0 3.6 1.1V7.1a3.6 3.6 0 0 1-3.6-3.6V2z"/></svg>
+        <span>تيك توك<span class="h">@cupa.egypt</span></span>
+      </a>
+    </div>
   </section>
 
-  <section>
-    <div class="label">اللينك</div>
-    <button class="btn btn-soft" type="button" id="copyBtn">
-      <span class="label">انسخ لينك الصفحة</span>
-      <span class="chev">&#10697;</span>
-    </button>
-    <p class="note">تقدر تنسخ اللينك وتبعته على واتساب، أو تفتحه من اللينك اللي في البايو.</p>
-  </section>
+  <div class="grp-label">المحل</div>
+
+  <a class="link" href="#menu">
+    <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#f4eee2" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M5 3.5h11a2 2 0 0 1 2 2v15H7a2 2 0 0 1-2-2V3.5z"/><path d="M5 18.5h13"/><path d="M9 7.5h6M9 11h6"/></svg></span>
+    <span class="lbl"><b>المنيو</b><small>١٤ صفحة · قهوة، مشروبات، ساندويتشات</small></span>
+    <span class="go">←</span>
+  </a>
+
+  <div class="branch">
+    <h3>فرع الكوربة</h3>
+    <p>٩ شارع الصومال، الكوربة، مصر الجديدة، القاهرة</p>
+    <div class="brow">
+      <a class="map" href="https://maps.app.goo.gl/b5msSJs6fVeHuxrM6" target="_blank" rel="noopener">افتح الخريطة</a>
+      <a href="https://search.google.com/local/writereview?placeid=ChIJW5CtUAA_WBQRpX106Tmq8iY" target="_blank" rel="noopener">قيّم الفرع ★</a>
+    </div>
+  </div>
+
+  <div class="branch">
+    <h3>فرع مدينة نصر</h3>
+    <p>مول ذا جاردين، الحديقة الدولية، عباس العقاد، مدينة نصر، القاهرة</p>
+    <div class="brow">
+      <a class="map" href="https://maps.app.goo.gl/qAWGWrRzx8nsUGed8" target="_blank" rel="noopener">افتح الخريطة</a>
+      <a href="https://search.google.com/local/writereview?placeid=ChIJoXVQwx4_WBQRY0JB-JhWa-Q" target="_blank" rel="noopener">قيّم الفرع ★</a>
+    </div>
+  </div>
+
+  <a class="link" href="#hours">
+    <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#f4eee2" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3.2 2"/></svg></span>
+    <span class="lbl"><b>المواعيد</b><small>كل يوم من ٨ الصبح لـ ١ بالليل</small></span>
+    <span class="go">←</span>
+  </a>
+
+  <button class="link" type="button" id="copyBtn">
+    <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#f4eee2" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M15 5.5A2.5 2.5 0 0 0 12.5 3H6.5A2.5 2.5 0 0 0 4 5.5v6A2.5 2.5 0 0 0 6.5 14"/></svg></span>
+    <span class="lbl"><b>انسخ لينك الصفحة</b><small>ابعته على واتساب أو حطه في البايو</small></span>
+    <span class="go">⧉</span>
+  </button>
+
+  <div class="grp-label" id="menu">MENU</div>
+  <div class="menu-wrap">
+      <img src="https://lh3.googleusercontent.com/d/12gLLBeiKv-SFB8K8qKOhMkFJGuRK6bfp=w1200" alt="صفحة 1 من منيو كوبا" loading="lazy" width="1200" height="1801">
+      <img src="https://lh3.googleusercontent.com/d/1cP8HGvsLN8bPkqtgbhiMaibuYmvGXP2i=w1200" alt="صفحة 2 من منيو كوبا" loading="lazy" width="1200" height="1801">
+      <img src="https://lh3.googleusercontent.com/d/1O6q9xxK0wjMWtIZVZ49g0IPpOG9Jpc2y=w1200" alt="صفحة 3 من منيو كوبا" loading="lazy" width="1200" height="1801">
+      <img src="https://lh3.googleusercontent.com/d/1dCbj4M7mE6QNuptcL2eFDPqqkrebXia3=w1200" alt="صفحة 4 من منيو كوبا" loading="lazy" width="1200" height="1801">
+      <img src="https://lh3.googleusercontent.com/d/1vkUPkFeI8rIVBql_Lm2IzDUj47AfYVuU=w1200" alt="صفحة 5 من منيو كوبا" loading="lazy" width="1200" height="1801">
+      <img src="https://lh3.googleusercontent.com/d/1lKdIHkCOO2UTUgK64dwbBeEDbG8LzSkd=w1200" alt="صفحة 6 من منيو كوبا" loading="lazy" width="1200" height="1801">
+      <img src="https://lh3.googleusercontent.com/d/1Zohr5Fu-shmuHgCILNI-3HJ6S2eQXZmP=w1200" alt="صفحة 7 من منيو كوبا" loading="lazy" width="1200" height="1801">
+      <img src="https://lh3.googleusercontent.com/d/1ZDtRe6uZm9kvfbR8JH0bNWaCCOU_wn4K=w1200" alt="صفحة 8 من منيو كوبا" loading="lazy" width="1200" height="1801">
+      <img src="https://lh3.googleusercontent.com/d/1WYilrhGXR_obsmMluKNECQ1Y4sfOA6WT=w1200" alt="صفحة 9 من منيو كوبا" loading="lazy" width="1200" height="1801">
+      <img src="https://lh3.googleusercontent.com/d/1WPkVVfP25LJ_OZ1Cu-cb4aJX0xcqG-ch=w1200" alt="صفحة 10 من منيو كوبا" loading="lazy" width="1200" height="1801">
+      <img src="https://lh3.googleusercontent.com/d/1xLSCIKNt5pd1RA_Pk1NAPlT18alhjQSS=w1200" alt="صفحة 11 من منيو كوبا" loading="lazy" width="1200" height="1801">
+      <img src="https://lh3.googleusercontent.com/d/1daOUfluRH96nXhqbK8CqFjlT9zx9A6Kw=w1200" alt="صفحة 12 من منيو كوبا" loading="lazy" width="1200" height="1801">
+      <img src="https://lh3.googleusercontent.com/d/1Lj1giu_fNg-b9xNZLZQFCOj56L2SfXSA=w1200" alt="صفحة 13 من منيو كوبا" loading="lazy" width="1200" height="1801">
+      <img src="https://lh3.googleusercontent.com/d/1XajtXVkFirEX5aJiNWG71sfYV55u-zY-=w1200" alt="صفحة 14 من منيو كوبا" loading="lazy" width="1200" height="1801">
+  </div>
+  <p class="menu-alt">أو افتح <a href="https://drive.google.com/file/d/15aD5I2a8PdfydgZztRl_s0RkN8Z1oFih/view?usp=sharing" target="_blank" rel="noopener">المنيو PDF</a>.</p>
+
+  <div class="grp-label" id="hours">HOURS</div>
+  <div class="hours">
+    <div class="hours-big"><span>٨:٠٠ ص</span><i>–</i><span>١:٠٠ ص</span></div>
+    <div class="hours-sub">كل أيام الأسبوع · بتوقيت القاهرة</div>
+  </div>
 
   <footer>
     <span class="f-latin">CUPA</span>
     القاهرة · مصر
+    <div><span class="scan">TAP &amp; SCAN</span></div>
   </footer>
-</div>
+
+</main>
 
 <div class="toast" id="toast">اتنسخ اللينك</div>
 
 <script>
 (function(){
-  var CAIRO = "Africa/Cairo";
-  var f = new Intl.DateTimeFormat("en-GB", {timeZone: CAIRO, hour:"2-digit", minute:"2-digit", hour12:false});
+  var f = new Intl.DateTimeFormat("en-GB", {timeZone:"Africa/Cairo", hour:"2-digit", minute:"2-digit", hour12:false});
   var o = {};
   f.formatToParts(new Date()).forEach(function(p){ o[p.type] = p.value; });
   var minutes = parseInt(o.hour,10)*60 + parseInt(o.minute,10);
   var open = minutes >= 8*60 || minutes < 60;
   var statusEl = document.getElementById("status");
   var textEl = document.getElementById("statusText");
-  if (open){
-    textEl.textContent = "مفتوح دلوقتي · لحد ١:٠٠ ص";
-  } else {
-    statusEl.classList.add("closed");
-    textEl.textContent = "مقفول دلوقتي · يفتح ٨:٠٠ الصبح";
-  }
+  if (open){ textEl.textContent = "مفتوح دلوقتي · لحد ١:٠٠ ص"; }
+  else { statusEl.classList.add("closed"); textEl.textContent = "مقفول دلوقتي · يفتح ٨:٠٠ الصبح"; }
 
   var copyBtn = document.getElementById("copyBtn");
   var toast = document.getElementById("toast");
   function showToast(msg){
-    toast.textContent = msg;
-    toast.classList.add("show");
+    toast.textContent = msg; toast.classList.add("show");
     setTimeout(function(){ toast.classList.remove("show"); }, 1900);
   }
   function legacy(){
