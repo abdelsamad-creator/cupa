@@ -21,6 +21,7 @@
     --shadow:0 18px 40px -24px rgba(30,43,34,.45);
   }
   *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
   html,body{margin:0;padding:0}
   body{
     background:var(--paper);
@@ -155,6 +156,19 @@
     z-index:9;
   }
   .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  .btn-review{background:#fff;color:var(--ink);border-color:var(--line);margin-top:12px;box-shadow:none}
+  .btn-review .hint{display:block;font-size:12px;font-weight:600;color:var(--ink-soft);letter-spacing:.02em}
+  .btn-review .star{color:var(--accent);font-size:17px}
+  .review-link{display:inline-block;margin-top:12px;font-size:13.5px;font-weight:700;color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(180,100,60,.35);padding-bottom:1px}
+  .social .sub{display:block;direction:ltr;unicode-bidi:isolate;text-align:right;font-size:12.5px;font-weight:400;color:var(--ink-soft);margin-top:2px}
+  .social + .social{margin-top:10px}
+  .menu-grid{display:flex;flex-direction:column;gap:14px}
+  .menu-grid img{width:100%;height:auto;display:block;border-radius:16px;border:1px solid var(--line);background:#fff;box-shadow:0 10px 24px -20px rgba(30,43,34,.5)}
+  .menu-alt{margin-top:16px;font-size:13.5px;color:var(--ink-soft)}
+  .menu-alt a{color:var(--accent);font-weight:700;text-decoration:none;border-bottom:1px solid rgba(180,100,60,.35)}
+
+
 </style>
 </head>
 <body>
@@ -171,13 +185,38 @@
   <div class="rule"></div>
   <p class="tagline">المنيو، الفروع، والمواعيد، كل حاجة في صفحة واحدة.</p>
   <div class="status" id="status"><span class="dot"></span><span id="statusText">بيانات المواعيد</span></div>
-  <a class="btn btn-primary" href="https://drive.google.com/file/d/15aD5I2a8PdfydgZztRl_s0RkN8Z1oFih/view?usp=sharing" target="_blank" rel="noopener">
-    <span>المنيو<span class="hint">افتح منيو كوبا كامل</span></span>
+  <a class="btn btn-primary" href="#menu">
+    <span>المنيو<span class="hint">شوف منيو كوبا كامل</span></span>
     <span class="chev">&#8598;</span>
+  </a>
+  <a class="btn btn-review" href="https://search.google.com/local/writereview?placeid=ChIJW5CtUAA_WBQRpX106Tmq8iY" target="_blank" rel="noopener">
+    <span>قيّمنا على جوجل<span class="hint">تقييمك بيفرق معانا</span></span>
+    <span class="star">&#9733;</span>
   </a>
 </header>
 
 <div class="wrap">
+
+  <section id="menu">
+    <div class="label">المنيو</div>
+    <div class="menu-grid">
+      <img src="https://lh3.googleusercontent.com/d/12gLLBeiKv-SFB8K8qKOhMkFJGuRK6bfp=w1200" alt="صفحة 1 من منيو كوبا" loading="lazy" width="1200" height="1800">
+      <img src="https://lh3.googleusercontent.com/d/1cP8HGvsLN8bPkqtgbhiMaibuYmvGXP2i=w1200" alt="صفحة 2 من منيو كوبا" loading="lazy" width="1200" height="1800">
+      <img src="https://lh3.googleusercontent.com/d/1O6q9xxK0wjMWtIZVZ49g0IPpOG9Jpc2y=w1200" alt="صفحة 3 من منيو كوبا" loading="lazy" width="1200" height="1800">
+      <img src="https://lh3.googleusercontent.com/d/1dCbj4M7mE6QNuptcL2eFDPqqkrebXia3=w1200" alt="صفحة 4 من منيو كوبا" loading="lazy" width="1200" height="1800">
+      <img src="https://lh3.googleusercontent.com/d/1vkUPkFeI8rIVBql_Lm2IzDUj47AfYVuU=w1200" alt="صفحة 5 من منيو كوبا" loading="lazy" width="1200" height="1800">
+      <img src="https://lh3.googleusercontent.com/d/1lKdIHkCOO2UTUgK64dwbBeEDbG8LzSkd=w1200" alt="صفحة 6 من منيو كوبا" loading="lazy" width="1200" height="1800">
+      <img src="https://lh3.googleusercontent.com/d/1Zohr5Fu-shmuHgCILNI-3HJ6S2eQXZmP=w1200" alt="صفحة 7 من منيو كوبا" loading="lazy" width="1200" height="1800">
+      <img src="https://lh3.googleusercontent.com/d/1ZDtRe6uZm9kvfbR8JH0bNWaCCOU_wn4K=w1200" alt="صفحة 8 من منيو كوبا" loading="lazy" width="1200" height="1800">
+      <img src="https://lh3.googleusercontent.com/d/1WYilrhGXR_obsmMluKNECQ1Y4sfOA6WT=w1200" alt="صفحة 9 من منيو كوبا" loading="lazy" width="1200" height="1800">
+      <img src="https://lh3.googleusercontent.com/d/1WPkVVfP25LJ_OZ1Cu-cb4aJX0xcqG-ch=w1200" alt="صفحة 10 من منيو كوبا" loading="lazy" width="1200" height="1800">
+      <img src="https://lh3.googleusercontent.com/d/1xLSCIKNt5pd1RA_Pk1NAPlT18alhjQSS=w1200" alt="صفحة 11 من منيو كوبا" loading="lazy" width="1200" height="1800">
+      <img src="https://lh3.googleusercontent.com/d/1daOUfluRH96nXhqbK8CqFjlT9zx9A6Kw=w1200" alt="صفحة 12 من منيو كوبا" loading="lazy" width="1200" height="1800">
+      <img src="https://lh3.googleusercontent.com/d/1Lj1giu_fNg-b9xNZLZQFCOj56L2SfXSA=w1200" alt="صفحة 13 من منيو كوبا" loading="lazy" width="1200" height="1800">
+      <img src="https://lh3.googleusercontent.com/d/1XajtXVkFirEX5aJiNWG71sfYV55u-zY-=w1200" alt="صفحة 14 من منيو كوبا" loading="lazy" width="1200" height="1800">
+    </div>
+    <p class="menu-alt">أو افتح <a href="https://drive.google.com/file/d/15aD5I2a8PdfydgZztRl_s0RkN8Z1oFih/view?usp=sharing" target="_blank" rel="noopener">المنيو PDF</a>.</p>
+  </section>
 
   <section>
     <div class="label">الفروع</div>
@@ -189,6 +228,7 @@
         <span class="label">افتح الموقع على الخريطة</span>
         <span class="chev">&#8598;</span>
       </a>
+      <a class="review-link" href="https://search.google.com/local/writereview?placeid=ChIJW5CtUAA_WBQRpX106Tmq8iY" target="_blank" rel="noopener">قيّم فرع الكوربة على جوجل &#9733;</a>
     </div>
 
     <div class="branch">
@@ -198,6 +238,7 @@
         <span class="label">افتح الموقع على الخريطة</span>
         <span class="chev">&#8598;</span>
       </a>
+      <a class="review-link" href="https://search.google.com/local/writereview?placeid=ChIJoXVQwx4_WBQRY0JB-JhWa-Q" target="_blank" rel="noopener">قيّم فرع مدينة نصر على جوجل &#9733;</a>
     </div>
   </section>
 
@@ -207,6 +248,18 @@
       <div class="hours-big"><span>٨:٠٠ ص</span><i>&#8211;</i><span>١:٠٠ ص</span></div>
       <div class="hours-sub">كل أيام الأسبوع · بتوقيت القاهرة</div>
     </div>
+  </section>
+
+  <section>
+    <div class="label">تابعنا</div>
+    <a class="btn btn-outline social" href="https://www.instagram.com/cupa.egypt/" target="_blank" rel="noopener">
+      <span><span class="label">إنستجرام</span><span class="sub">@cupa.egypt</span></span>
+      <span class="chev">&#8598;</span>
+    </a>
+    <a class="btn btn-outline social" href="https://www.tiktok.com/@cupa.egypt" target="_blank" rel="noopener">
+      <span><span class="label">تيك توك</span><span class="sub">@cupa.egypt</span></span>
+      <span class="chev">&#8598;</span>
+    </a>
   </section>
 
   <section>
