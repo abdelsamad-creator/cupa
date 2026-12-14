@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CUPA · كوبا — المنيو والفروع والمواعيد</title>
+<meta name="description" content="كوبا CUPA — المنيو، فرع الكوربة وفرع مدينة نصر، والمواعيد من ٨ الصبح لـ ١ بالليل.">
+<meta name="theme-color" content="#1E2B22">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Cormorant+Garamond:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F8F2E7;
+    --paper-2:#F2E9DA;
+    --ink:#1E2B22;
+    --ink-soft:#4A5A4E;
+    --accent:#B4643C;
+    --line:rgba(30,43,34,.14);
+    --radius:20px;
+    --shadow:0 18px 40px -24px rgba(30,43,34,.45);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Cairo","Segoe UI",system-ui,-apple-system,sans-serif;
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:680px;margin:0 auto;padding:0 20px 56px}
+
+  .hero{
+    position:relative;
+    padding:44px 20px 36px;
+    text-align:center;
+    overflow:hidden;
+    background:radial-gradient(120% 90% at 50% -20%, #FDF8EE 0%, #F3E8D6 52%, #EADCC6 100%);
+    border-bottom:1px solid var(--line);
+  }
+  .hero::after{
+    content:"";
+    position:absolute;inset:0;
+    background-image:radial-gradient(rgba(30,43,34,.055) 1px, transparent 1px);
+    background-size:14px 14px;
+    opacity:.55;
+    pointer-events:none;
+  }
+  .hero > *{position:relative;z-index:1}
+  .mark{width:64px;height:64px;margin:0 auto 14px;display:block}
+  .brand-latin{
+    display:block;
+    font-family:"Cormorant Garamond",Georgia,serif;
+    font-weight:600;
+    font-size:clamp(52px,17vw,76px);
+    letter-spacing:.16em;
+    line-height:1;
+    margin-right:-.16em;
+  }
+  .brand-ar{
+    display:block;
+    font-size:15px;
+    letter-spacing:.42em;
+    margin-right:-.42em;
+    color:var(--ink-soft);
+    margin-top:6px;
+  }
+  .rule{width:46px;height:1px;background:var(--accent);margin:20px auto;opacity:.8}
+  .tagline{font-size:15px;color:var(--ink-soft);margin:0 auto;max-width:26ch}
+  .status{
+    display:inline-flex;align-items:center;gap:8px;
+    margin-top:18px;
+    padding:7px 15px;
+    border:1px solid var(--line);
+    border-radius:999px;
+    background:rgba(255,255,255,.55);
+    font-size:13px;font-weight:600;
+  }
+  .dot{width:8px;height:8px;border-radius:50%;background:#3E8E5A;box-shadow:0 0 0 3px rgba(62,142,90,.16)}
+  .status.closed .dot{background:#B4453C;box-shadow:0 0 0 3px rgba(180,69,60,.16)}
+
+  .btn{
+    display:flex;align-items:center;justify-content:space-between;gap:14px;
+    width:100%;
+    min-height:64px;
+    padding:16px 20px;
+    border-radius:var(--radius);
+    text-decoration:none;
+    font-family:inherit;
+    font-size:17px;
+    font-weight:800;
+    border:1px solid transparent;
+    cursor:pointer;
+    transition:transform .16s ease, box-shadow .16s ease;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .btn:active{transform:scale(.985)}
+  .btn .chev{font-size:18px;opacity:.6;font-weight:400}
+  .btn-primary{background:var(--ink);color:#FBF6EC;box-shadow:var(--shadow);margin-top:26px}
+  .btn-primary .hint{display:block;font-size:12px;font-weight:600;opacity:.72;letter-spacing:.02em}
+  .btn-outline{background:#fff;color:var(--ink);border-color:var(--line)}
+  .btn-outline .label{font-weight:800}
+  .btn-soft{background:var(--paper-2);color:var(--ink);border-color:var(--line)}
+
+  section{margin-top:40px}
+  .label{
+    display:flex;align-items:center;gap:12px;
+    font-size:12px;font-weight:800;letter-spacing:.24em;
+    color:var(--ink-soft);
+    margin-bottom:16px;
+  }
+  .label::after{content:"";flex:1;height:1px;background:var(--line)}
+
+  .branch{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:20px;
+    margin-bottom:14px;
+  }
+  .branch h3{margin:0 0 4px;font-size:19px;font-weight:800;letter-spacing:-.01em}
+  .branch p{margin:0 0 16px;font-size:14.5px;color:var(--ink-soft);line-height:1.65}
+  .branch .btn{min-height:52px;font-size:15px;padding:12px 18px;border-radius:14px}
+
+  .hours-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px 20px}
+  .hours-big{
+    display:flex;align-items:center;justify-content:center;gap:14px;
+    font-size:clamp(24px,7vw,30px);font-weight:800;
+    font-variant-numeric:tabular-nums;
+    letter-spacing:-.01em;
+  }
+  .hours-big i{font-style:normal;color:var(--accent);font-weight:400;font-size:.8em}
+  .hours-sub{text-align:center;font-size:13.5px;color:var(--ink-soft);margin-top:8px}
+
+  .note{font-size:13.5px;color:var(--ink-soft);margin:14px 0 0;line-height:1.7}
+
+  footer{
+    margin-top:46px;
+    padding-top:22px;
+    border-top:1px solid var(--line);
+    text-align:center;
+    font-size:12.5px;
+    color:var(--ink-soft);
+  }
+  footer .f-latin{
+    font-family:"Cormorant Garamond",Georgia,serif;
+    font-size:16px;letter-spacing:.28em;color:var(--ink);display:block;margin-bottom:4px;
+  }
+  .toast{
+    position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);
+    background:var(--ink);color:#FBF6EC;
+    padding:11px 18px;border-radius:999px;font-size:13.5px;font-weight:600;
+    opacity:0;pointer-events:none;transition:opacity .2s ease, transform .2s ease;
+    z-index:9;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <svg class="mark" viewBox="0 0 64 64" aria-hidden="true">
+    <circle cx="32" cy="32" r="30" fill="none" stroke="#1E2B22" stroke-width="1.2" opacity=".55"/>
+    <path d="M20 26h20v10a8 8 0 0 1-8 8h-4a8 8 0 0 1-8-8V26z" fill="none" stroke="#B4643C" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M40 29h3.5a4.5 4.5 0 0 1 0 9H40" fill="none" stroke="#B4643C" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M26 20c0-2 2-2 2-4M32 20c0-2 2-2 2-4" fill="none" stroke="#1E2B22" stroke-width="1.6" stroke-linecap="round" opacity=".7"/>
+  </svg>
+  <span class="brand-latin">CUPA</span>
+  <span class="brand-ar">كوبا</span>
+  <div class="rule"></div>
+  <p class="tagline">المنيو، الفروع، والمواعيد، كل حاجة في صفحة واحدة.</p>
+  <div class="status" id="status"><span class="dot"></span><span id="statusText">بيانات المواعيد</span></div>
+  <a class="btn btn-primary" href="https://drive.google.com/file/d/15aD5I2a8PdfydgZztRl_s0RkN8Z1oFih/view?usp=sharing" target="_blank" rel="noopener">
+    <span>المنيو<span class="hint">افتح منيو كوبا كامل</span></span>
+    <span class="chev">&#8598;</span>
+  </a>
+</header>
+
+<div class="wrap">
+
+  <section>
+    <div class="label">الفروع</div>
+
+    <div class="branch">
+      <h3>فرع الكوربة</h3>
+      <p>٩ شارع الصومال، الكوربة، مصر الجديدة، القاهرة</p>
+      <a class="btn btn-outline" href="https://maps.app.goo.gl/b5msSJs6fVeHuxrM6" target="_blank" rel="noopener">
+        <span class="label">افتح الموقع على الخريطة</span>
+        <span class="chev">&#8598;</span>
+      </a>
+    </div>
+
+    <div class="branch">
+      <h3>فرع مدينة نصر</h3>
+      <p>مول ذا جاردين، الحديقة الدولية، عباس العقاد، مدينة نصر، القاهرة</p>
+      <a class="btn btn-outline" href="https://maps.app.goo.gl/qAWGWrRzx8nsUGed8" target="_blank" rel="noopener">
+        <span class="label">افتح الموقع على الخريطة</span>
+        <span class="chev">&#8598;</span>
+      </a>
+    </div>
+  </section>
+
+  <section>
+    <div class="label">المواعيد</div>
+    <div class="hours-card">
+      <div class="hours-big"><span>٨:٠٠ ص</span><i>&#8211;</i><span>١:٠٠ ص</span></div>
+      <div class="hours-sub">كل أيام الأسبوع · بتوقيت القاهرة</div>
+    </div>
+  </section>
+
+  <section>
+    <div class="label">اللينك</div>
+    <button class="btn btn-soft" type="button" id="copyBtn">
+      <span class="label">انسخ لينك الصفحة</span>
+      <span class="chev">&#10697;</span>
+    </button>
+    <p class="note">تقدر تنسخ اللينك وتبعته على واتساب، أو تفتحه من اللينك اللي في البايو.</p>
+  </section>
+
+  <footer>
+    <span class="f-latin">CUPA</span>
+    القاهرة · مصر
+  </footer>
+</div>
+
+<div class="toast" id="toast">اتنسخ اللينك</div>
+
+<script>
+(function(){
+  var CAIRO = "Africa/Cairo";
+  var f = new Intl.DateTimeFormat("en-GB", {timeZone: CAIRO, hour:"2-digit", minute:"2-digit", hour12:false});
+  var o = {};
+  f.formatToParts(new Date()).forEach(function(p){ o[p.type] = p.value; });
+  var minutes = parseInt(o.hour,10)*60 + parseInt(o.minute,10);
+  var open = minutes >= 8*60 || minutes < 60;
+  var statusEl = document.getElementById("status");
+  var textEl = document.getElementById("statusText");
+  if (open){
+    textEl.textContent = "مفتوح دلوقتي · لحد ١:٠٠ ص";
+  } else {
+    statusEl.classList.add("closed");
+    textEl.textContent = "مقفول دلوقتي · يفتح ٨:٠٠ الصبح";
+  }
+
+  var copyBtn = document.getElementById("copyBtn");
+  var toast = document.getElementById("toast");
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add("show");
+    setTimeout(function(){ toast.classList.remove("show"); }, 1900);
+  }
+  function legacy(){
+    var ta = document.createElement("textarea");
+    ta.value = location.href; ta.setAttribute("readonly","");
+    ta.style.position="fixed"; ta.style.opacity="0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); showToast("اتنسخ اللينك"); }
+    catch(e){ showToast("انسخ اللينك من شريط العنوان"); }
+    document.body.removeChild(ta);
+  }
+  copyBtn.addEventListener("click", function(){
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(location.href).then(function(){ showToast("اتنسخ اللينك"); }, legacy);
+    } else { legacy(); }
+  });
+})();
+</script>
+</body>
+</html>
