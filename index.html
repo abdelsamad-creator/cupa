@@ -69,24 +69,25 @@
     font-size:11.5px;font-weight:800;letter-spacing:.22em;color:var(--ink-soft);
   }
   .label::after{content:"";flex:1;height:1px;background:var(--line)}
-  .label .lb-en{display:block;font-size:8.5px;font-weight:800;letter-spacing:.18em;direction:ltr;opacity:.6;margin-top:2px}
+  .label .lb-ar{display:block;font-size:9.5px;font-weight:700;letter-spacing:0;direction:rtl;opacity:.65;margin-top:2px}
 
   .review{
     margin-top:22px;padding:22px 18px 16px;text-align:center;
     background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);
   }
   .stars{font-size:22px;letter-spacing:6px;color:var(--ink);line-height:1}
-  .score{margin:9px 0 3px;font-size:17px;font-weight:800;color:var(--ink);letter-spacing:0}
-  .score .num{font-size:19px}
+  .score{margin:9px 0 3px;font-size:17px;font-weight:800;color:var(--ink);letter-spacing:0;direction:ltr}
+  .score .num{font-size:20px}
   .review .btn{min-height:54px;font-size:15.5px;padding:13px 16px}
   .follow{display:flex;gap:10px;margin-top:10px}
   .follow a{
-    flex:1;display:flex;align-items:center;justify-content:center;gap:8px;
+    flex:1;display:flex;align-items:center;justify-content:center;gap:9px;
     padding:12px 8px;border-radius:14px;background:var(--paper-2);
     border:1px solid var(--line);color:var(--ink);text-decoration:none;
     font-weight:800;font-size:14px;
   }
-  .follow .h{display:block;font-size:9.5px;font-weight:700;color:var(--ink-soft);direction:ltr;letter-spacing:.04em;margin-top:2px;opacity:.85}
+  .follow .h{display:block;font-size:9.5px;font-weight:700;color:var(--ink-soft);direction:rtl;letter-spacing:0;margin-top:3px;opacity:.85}
+  .follow a{direction:ltr}
 
   .branch{
     background:#fff;border:1px solid var(--line);border-radius:var(--radius);
@@ -102,6 +103,10 @@
   }
   .brow a.dark{background:var(--ink);color:#FBF6EC;border-color:var(--ink)}
   .brow a:active{transform:scale(.98)}
+  .brow a{display:flex;align-items:center;justify-content:center;gap:7px}
+  .brow a .bt{display:block;text-align:center;line-height:1.25}
+  .ic{width:20px;height:20px;flex:0 0 20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;opacity:.92}
+  .btn .chev{display:inline-flex;align-items:center;justify-content:center;opacity:.85}
 
   .hours{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px 16px;text-align:center;box-shadow:var(--shadow)}
   .hours-big{
@@ -263,16 +268,21 @@
 
   .review .brow{margin-top:10px}
   .review.first{margin-top:0}
-  .score.score-en{margin:3px 0 16px;font-size:11px;font-weight:600;color:var(--ink-soft);direction:ltr;unicode-bidi:isolate;letter-spacing:.02em}
-  .brow a .br-en{display:block;font-size:9.5px;font-weight:700;letter-spacing:.06em;opacity:.65;margin-top:3px;direction:ltr}
-  .tagline-en{font-size:11px;font-weight:700;letter-spacing:.14em;color:var(--ink-soft);direction:ltr;margin-top:5px;opacity:.8}
-  .st-en{display:block;direction:ltr;font-size:10px;font-weight:700;opacity:.6;letter-spacing:.08em;margin-top:2px;text-align:center}
-  #statusText{display:inline-block;line-height:1.3;text-align:center}
+  .score.score-ar{margin:3px 0 16px;font-size:11px;font-weight:600;color:var(--ink-soft);direction:rtl;letter-spacing:0}
+  .brow a .br-ar{display:block;font-size:10px;font-weight:700;letter-spacing:0;opacity:.65;margin-top:3px;direction:rtl}
+  .tagline-en{font-size:14px;font-weight:800;letter-spacing:.12em;color:var(--ink);direction:ltr;margin-top:0}
+  .tagline-ar{font-size:11.5px;font-weight:600;color:var(--ink-soft);margin-top:5px;opacity:.9}
+  .st-ar{display:block;direction:rtl;font-size:10.5px;font-weight:700;opacity:.65;margin-top:2px;text-align:center;letter-spacing:0}
+  #statusText{display:inline-block;line-height:1.25;text-align:center;font-size:13.5px;letter-spacing:.06em;direction:ltr}
   .btn-soft .hint{display:block;font-size:11.5px;font-weight:700;opacity:.6;direction:ltr;margin-top:1px;letter-spacing:.04em}
-  .h3-en{display:block;font-size:10.5px;font-weight:800;letter-spacing:.16em;color:var(--ink-soft);direction:ltr;margin-top:3px}
-  .hours-en{direction:ltr;font-size:10.5px;letter-spacing:.05em;margin-top:4px;opacity:.7;font-weight:700}
+  .branch h3{direction:ltr;text-align:right;letter-spacing:.05em;font-size:18px}
+  .h3-ar{display:block;font-size:12px;font-weight:700;letter-spacing:0;color:var(--ink-soft);direction:rtl;margin-top:4px}
+  .hours-ar{direction:rtl;font-size:11px;letter-spacing:0;margin-top:5px;opacity:.8;font-weight:600;color:var(--ink-soft)}
+  .hours-big{direction:ltr}
   .note-en{direction:ltr;font-size:11px;opacity:.75;margin-top:2px}
-  .f-en{display:block;direction:ltr;font-size:9.5px;letter-spacing:.14em;opacity:.6;margin-top:4px;font-weight:700}
+  .f-en{display:block;direction:ltr;font-size:12.5px;letter-spacing:.16em;font-weight:800;margin-top:6px}
+  .f-ar{display:block;font-size:10.5px;opacity:.65;margin-top:4px;font-weight:600}
+  .btn-dark .hint{direction:rtl}
   .mo-title-en{font-size:10px;letter-spacing:.16em;font-weight:800;opacity:.55;direction:ltr;margin-right:5px}
   .rev-sec{margin-top:16px}
   .menu-cta{margin-top:22px}
@@ -285,83 +295,83 @@
 
   <div class="hero">
     <img class="logo" src="https://lh3.googleusercontent.com/d/12QO6Dr5aBP2q9SKxsou11IP0HexopgFu=w400" alt="CUPA Café" width="132" height="132">
-    <p class="tagline">كافيه <i>·</i> كوربة، مصر الجديدة <i>·</i> مدينة نصر</p>
     <p class="tagline tagline-en">CAFÉ · KORBA, HELIOPOLIS · NASR CITY</p>
+    <p class="tagline tagline-ar">كافيه <i>·</i> كوربة، مصر الجديدة <i>·</i> مدينة نصر</p>
     <div class="status" id="status"><span class="dot"></span><span id="statusText">المواعيد</span></div>
   </div>
 
   <section class="rev-sec">
-    <div class="label">التقييم<span class="lb-en">RATING</span></div>
+    <div class="label"><span>RATING<span class="lb-ar">التقييم</span></span></div>
     <div class="review first">
     <div class="stars" aria-label="خمس نجوم">★★★★★</div>
-    <div class="score"><span class="num">٤.٨</span> من ٥ على جوجل · ٨٧٨ تقييم</div>
-    <div class="score score-en">4.8 ★ on Google · 878 reviews</div>
+    <div class="score"><span class="num">4.8</span> ★ on Google · 878 reviews</div>
+    <div class="score score-ar">٤.٨ من ٥ على جوجل · ٨٧٨ تقييم</div>
     <a class="btn btn-dark" href="https://search.google.com/local/writereview?placeid=ChIJW5CtUAA_WBQRpX106Tmq8iY" target="_blank" rel="noopener" style="margin-top:0">
-      <span>قيّمنا على جوجل<span class="hint">Rate us on Google · Korba</span></span>
-      <span class="chev">↖</span>
+      <span>Rate us on Google<span class="hint">قيّمنا على جوجل · فرع الكوربة</span></span>
+      <span class="chev"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.6 9.7l5.8-.8z"/></svg></span>
     </a>
       <div class="brow">
-        <a href="https://search.google.com/local/writereview?placeid=ChIJW5CtUAA_WBQRpX106Tmq8iY" target="_blank" rel="noopener">قيّم فرع الكوربة ★<span class="br-en">Rate Korba</span></a>
-        <a href="https://search.google.com/local/writereview?placeid=ChIJoXVQwx4_WBQRY0JB-JhWa-Q" target="_blank" rel="noopener">قيّم فرع مدينة نصر ★<span class="br-en">Rate Nasr City</span></a>
+        <a href="https://search.google.com/local/writereview?placeid=ChIJW5CtUAA_WBQRpX106Tmq8iY" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.6 9.7l5.8-.8z"/></svg><span class="bt">Rate Korba<span class="br-ar">قيّم فرع الكوربة</span></span></a>
+        <a href="https://search.google.com/local/writereview?placeid=ChIJoXVQwx4_WBQRY0JB-JhWa-Q" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.6 9.7l5.8-.8z"/></svg><span class="bt">Rate Nasr City<span class="br-ar">قيّم فرع مدينة نصر</span></span></a>
       </div>
     </div>
   </section>
 
   <div class="menu-cta">
     <button class="btn btn-dark" type="button" id="menuBtn" aria-haspopup="dialog" aria-controls="menuOverlay">
-      <span>المنيو<span class="hint">Menu · 14 pages</span></span>
-      <span class="chev">↗</span>
+      <span>Menu · 14 pages<span class="hint">المنيو</span></span>
+      <span class="chev"><svg class="ic" viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg></span>
     </button>
   </div>
 
 
   <section>
-    <div class="label">الفروع<span class="lb-en">BRANCHES</span></div>
+    <div class="label"><span>BRANCHES<span class="lb-ar">الفروع</span></span></div>
 
     <div class="branch">
-      <h3>فرع الكوربة<span class="h3-en">KORBA</span></h3>
+      <h3>KORBA<span class="h3-ar">فرع الكوربة</span></h3>
       <p>٩ شارع الصومال، الكوربة، مصر الجديدة، القاهرة</p>
       <div class="brow">
-        <a class="dark" href="https://maps.app.goo.gl/b5msSJs6fVeHuxrM6" target="_blank" rel="noopener">افتح الخريطة<span class="br-en">Open map</span></a>
+        <a class="dark" href="https://maps.app.goo.gl/b5msSJs6fVeHuxrM6" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg><span class="bt">Open map<span class="br-ar">افتح الخريطة</span></span></a>
       </div>
     </div>
 
     <div class="branch">
-      <h3>فرع مدينة نصر<span class="h3-en">NASR CITY</span></h3>
+      <h3>NASR CITY<span class="h3-ar">فرع مدينة نصر</span></h3>
       <p>مول ذا جاردين، الحديقة الدولية، عباس العقاد، مدينة نصر، القاهرة</p>
       <div class="brow">
-        <a class="dark" href="https://maps.app.goo.gl/qAWGWrRzx8nsUGed8" target="_blank" rel="noopener">افتح الخريطة<span class="br-en">Open map</span></a>
+        <a class="dark" href="https://maps.app.goo.gl/qAWGWrRzx8nsUGed8" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg><span class="bt">Open map<span class="br-ar">افتح الخريطة</span></span></a>
       </div>
     </div>
   </section>
 
   <section>
-    <div class="label">تابعنا<span class="lb-en">FOLLOW</span></div>
+    <div class="label"><span>FOLLOW<span class="lb-ar">تابعنا</span></span></div>
     <div class="follow">
       <a href="https://www.instagram.com/cupa.egypt/" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#14110E" stroke-width="1.9" aria-hidden="true"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5.2"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.2" cy="6.8" r="1.1" fill="#14110E" stroke="none"/></svg>
-        <span>إنستجرام<span class="h">Instagram · @cupa.egypt</span></span>
+        <svg class="ic" viewBox="0 0 24 24"><rect x="3.6" y="3.6" width="16.8" height="16.8" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.1" cy="6.9" r="1" fill="currentColor" stroke="none"/></svg>
+        <span>Instagram<span class="h"><span dir="ltr">@cupa.egypt</span> · إنستجرام</span></span>
       </a>
       <a href="https://www.tiktok.com/@cupa.egypt" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="#14110E" aria-hidden="true"><path d="M16.6 2h-2.9v13.1a2.6 2.6 0 1 1-2.1-2.55V9.6a5.6 5.6 0 1 0 5 5.57V8.9a6.4 6.4 0 0 0 3.6 1.1V7.1a3.6 3.6 0 0 1-3.6-3.6V2z"/></svg>
-        <span>تيك توك<span class="h">TikTok · @cupa.egypt</span></span>
+        <svg class="ic" viewBox="0 0 24 24"><path d="M15.2 3.2v10.1a4 4 0 1 1-4-4"/><path d="M15.2 3.2c.5 3.1 2.4 5 5.3 5.2"/></svg>
+        <span>TikTok<span class="h"><span dir="ltr">@cupa.egypt</span> · تيك توك</span></span>
       </a>
     </div>
   </section>
 
   <section>
-    <div class="label">المواعيد<span class="lb-en">HOURS</span></div>
+    <div class="label"><span>HOURS<span class="lb-ar">المواعيد</span></span></div>
     <div class="hours">
-      <div class="hours-big"><span>٨ صباحًا</span><i>–</i><span>١ صباحًا</span></div>
-      <div class="hours-sub">كل أيام الأسبوع · بتوقيت القاهرة</div>
-      <div class="hours-en">Open daily · 8 AM – 1 AM · Cairo time</div>
+      <div class="hours-big"><span>8 AM</span><i>–</i><span>1 AM</span></div>
+      <div class="hours-sub">Open daily · Cairo time</div>
+      <div class="hours-ar">٨ صباحًا – ١ صباحًا · كل أيام الأسبوع · بتوقيت القاهرة</div>
     </div>
   </section>
 
   <footer>
     <span class="f-latin">CUPA</span>
-    القاهرة · مصر
     <span class="f-en">CAIRO · EGYPT</span>
+    <span class="f-ar">القاهرة · مصر</span>
     <div><span class="scan">TAP &amp; SCAN</span></div>
   </footer>
 
@@ -377,8 +387,8 @@
   var open = minutes >= 8*60 || minutes < 60;
   var statusEl = document.getElementById("status");
   var textEl = document.getElementById("statusText");
-  if (open){ textEl.innerHTML = 'مفتوح دلوقتي · لحد ١ صباحًا<span class="st-en">OPEN NOW</span>'; }
-  else { statusEl.classList.add("closed"); textEl.innerHTML = 'مقفول دلوقتي · يفتح ٨ صباحًا<span class="st-en">CLOSED</span>'; }
+  if (open){ textEl.innerHTML = 'OPEN NOW<span class="st-ar">مفتوح دلوقتي · لحد ١ صباحًا</span>'; }
+  else { statusEl.classList.add("closed"); textEl.innerHTML = 'CLOSED<span class="st-ar">مقفول دلوقتي · يفتح ٨ صباحًا</span>'; }
 
 })();
 </script>
