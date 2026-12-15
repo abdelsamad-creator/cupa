@@ -273,13 +273,20 @@
   .f-en{display:block;direction:ltr;font-size:11px;letter-spacing:.1em;opacity:.7;margin-top:3px}
   .mo-title-en{font-size:10px;letter-spacing:.16em;font-weight:800;opacity:.55;direction:ltr;margin-right:5px}
   .rev-sec{margin-top:16px}
-  .pdf-link{display:inline-block;margin-top:14px;font-size:12px;font-weight:700;color:var(--ink-soft);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:3px}
-  .pdf-link .pdf-en{display:block;font-size:10px;letter-spacing:.08em;direction:ltr;opacity:.7;margin-top:3px;border:0}
+  .menu-cta{margin-top:22px}
+  .menu-cta .btn{margin-top:0;width:100%}
   footer .note{text-align:center}
 </style>
 </head>
 <body>
 <main>
+
+  <div class="hero">
+    <img class="logo" src="https://lh3.googleusercontent.com/d/12QO6Dr5aBP2q9SKxsou11IP0HexopgFu=w400" alt="CUPA Café" width="132" height="132">
+    <p class="tagline">كافيه <i>·</i> كوربة، مصر الجديدة <i>·</i> مدينة نصر</p>
+    <p class="tagline tagline-en">CAFÉ · KORBA, HELIOPOLIS · NASR CITY</p>
+    <div class="status" id="status"><span class="dot"></span><span id="statusText">المواعيد</span></div>
+  </div>
 
   <section class="rev-sec">
     <div class="label">التقييم · Rating</div>
@@ -298,19 +305,13 @@
     </div>
   </section>
 
-  <div class="hero">
-    <img class="logo" src="https://lh3.googleusercontent.com/d/12QO6Dr5aBP2q9SKxsou11IP0HexopgFu=w400" alt="CUPA Café" width="132" height="132">
-    <p class="tagline">كافيه <i>·</i> كوربة، مصر الجديدة <i>·</i> مدينة نصر</p>
-    <p class="tagline tagline-en">CAFÉ · KORBA, HELIOPOLIS · NASR CITY</p>
-    <div class="status" id="status"><span class="dot"></span><span id="statusText">المواعيد</span></div>
-
+  <div class="menu-cta">
     <button class="btn btn-dark" type="button" id="menuBtn" aria-haspopup="dialog" aria-controls="menuOverlay">
       <span>المنيو<span class="hint">Menu · 14 pages</span></span>
       <span class="chev">↗</span>
     </button>
-
-    <a class="pdf-link" href="https://drive.google.com/file/d/15aD5I2a8PdfydgZztRl_s0RkN8Z1oFih/view?usp=sharing" target="_blank" rel="noopener">افتح الملف كامل PDF<span class="pdf-en">Open the full PDF menu</span></a>
   </div>
+
 
   <section>
     <div class="label">الفروع · Branches</div>
