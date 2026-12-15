@@ -266,7 +266,11 @@
   }
   .mo-foot{display:flex;align-items:center;justify-content:center;gap:14px;padding:12px 16px 0}
 
-  .review .brow{margin-top:4px;gap:10px}
+  .review .brow{margin-top:4px;gap:10px;flex-direction:column}
+  .rev-branch{display:flex;align-items:stretch;gap:9px}
+  .rev-branch > a.rate{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:14px 8px;border-radius:14px;border:1px solid var(--line);background:var(--paper);color:var(--ink);text-decoration:none}
+  .rev-branch > a.pin{flex:0 0 58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:8px 4px;border-radius:14px;border:1px solid var(--line);background:var(--paper);color:var(--ink);text-decoration:none}
+  .rev-branch > a.pin .pin-t{font-size:9px;font-weight:800;opacity:.7;line-height:1}
   .review .brow a{padding:14px 8px;border-radius:14px}
   .review .brow a .bt{font-size:14px}
   .review.first{margin-top:0}
@@ -309,8 +313,14 @@
     <div class="score"><span class="num">4.8</span> ★ on Google · 878 reviews</div>
     <div class="score score-ar">٤.٨ من ٥ على جوجل · ٨٧٨ تقييم</div>
       <div class="brow">
-        <a href="https://search.google.com/local/writereview?placeid=ChIJW5CtUAA_WBQRpX106Tmq8iY" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.6 9.7l5.8-.8z"/></svg><span class="bt">Rate Korba<span class="br-ar">قيّم فرع الكوربة</span></span></a>
-        <a href="https://search.google.com/local/writereview?placeid=ChIJoXVQwx4_WBQRY0JB-JhWa-Q" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.6 9.7l5.8-.8z"/></svg><span class="bt">Rate Nasr City<span class="br-ar">قيّم فرع مدينة نصر</span></span></a>
+        <div class="rev-branch">
+          <a class="rate" href="https://search.google.com/local/writereview?placeid=ChIJW5CtUAA_WBQRpX106Tmq8iY" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.6 9.7l5.8-.8z"/></svg><span class="bt">Rate Korba<span class="br-ar">قيّم فرع الكوربة</span></span></a>
+          <a class="pin" href="https://maps.app.goo.gl/b5msSJs6fVeHuxrM6" target="_blank" rel="noopener" aria-label="Location · موقع فرع الكوربة"><svg class="ic" viewBox="0 0 24 24"><path d="M12 21s6.2-5.6 6.2-10.2A6.2 6.2 0 0 0 5.8 10.8C5.8 15.4 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.2"/></svg><span class="pin-t">الموقع</span></a>
+        </div>
+        <div class="rev-branch">
+          <a class="rate" href="https://search.google.com/local/writereview?placeid=ChIJoXVQwx4_WBQRY0JB-JhWa-Q" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.6 9.7l5.8-.8z"/></svg><span class="bt">Rate Nasr City<span class="br-ar">قيّم فرع مدينة نصر</span></span></a>
+          <a class="pin" href="https://maps.app.goo.gl/qAWGWrRzx8nsUGed8" target="_blank" rel="noopener" aria-label="Location · موقع فرع مدينة نصر"><svg class="ic" viewBox="0 0 24 24"><path d="M12 21s6.2-5.6 6.2-10.2A6.2 6.2 0 0 0 5.8 10.8C5.8 15.4 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.2"/></svg><span class="pin-t">الموقع</span></a>
+        </div>
       </div>
     </div>
   </section>
