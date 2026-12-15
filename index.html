@@ -294,6 +294,12 @@
   .menu-cta{margin-top:22px}
   .menu-cta .btn{margin-top:0;width:100%}
   footer .note{text-align:center}
+  .menu-b{display:flex;align-items:center;gap:16px;width:100%;padding:26px 20px;border:1px solid var(--line);border-radius:22px;background:#fff;color:var(--ink);box-shadow:0 26px 44px -28px rgba(20,17,14,.65);cursor:pointer;font-family:inherit;text-align:right}
+  .menu-b .mb-ic{display:flex;align-items:center;justify-content:center;flex:0 0 58px;height:58px;border-radius:16px;background:var(--paper-2);border:1px solid var(--line)}
+  .menu-b .ic-lg{width:30px;height:30px;flex:0 0 30px;stroke-width:1.7}
+  .menu-b .mb-tx{flex:1;min-width:0}
+  .menu-b .mb-en{display:block;font-size:19px;font-weight:800;letter-spacing:.02em;line-height:1.1;direction:ltr;text-align:right}
+  .menu-b .ma-ar{display:block;font-size:12px;font-weight:700;color:var(--ink-soft);margin-top:3px}
 </style>
 </head>
 <body>
@@ -326,9 +332,9 @@
   </section>
 
   <div class="menu-cta">
-    <button class="btn btn-dark" type="button" id="menuBtn" aria-haspopup="dialog" aria-controls="menuOverlay">
-      <span>Menu · 14 pages<span class="hint">المنيو</span></span>
-      <span class="chev"><svg class="ic" viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg></span>
+    <button class="menu-b" type="button" id="menuBtn" aria-haspopup="dialog" aria-controls="menuOverlay">
+      <span class="mb-ic"><svg class="ic ic-lg" viewBox="0 0 24 24"><path d="M12 6.4C10.4 5 8.2 4.5 5 4.6v13.1c3.2-.1 5.4.4 7 1.7 1.6-1.3 3.8-1.8 7-1.7V4.6c-3.2-.1-5.4.4-7 1.8z"/><path d="M12 6.4v13"/></svg></span>
+      <span class="mb-tx"><span class="mb-en">Menu</span><span class="ma-ar">المنيو</span></span>
     </button>
   </div>
 
