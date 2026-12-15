@@ -166,6 +166,59 @@
     transition:opacity .2s ease,transform .2s ease;z-index:9;
   }
   .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  /* ---- menu swiper ---- */
+  .swiper{
+    margin:4px -18px 0;overflow:hidden;background:#fff;
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  }
+  .track{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior-x:contain}
+  .track::-webkit-scrollbar{display:none}
+  .slide{flex:0 0 100%;margin:0;scroll-snap-align:center;scroll-snap-stop:always}
+  .slide img{display:block;width:100%;height:auto;background:#fff}
+  .swipe-ui{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:12px}
+  .navbtn{
+    width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);
+    font-size:20px;font-weight:800;line-height:1;cursor:pointer;display:grid;place-items:center;font-family:inherit;
+    transition:transform .18s ease,background .18s ease,color .18s ease,border-color .18s ease,box-shadow .18s ease;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .navbtn:active{transform:scale(.94)}
+  .pageno{font-size:13px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;min-width:64px;text-align:center}
+  .pageno i{font-style:normal;color:#B3AA99;margin:0 5px;font-weight:600}
+
+  /* ---- liveliness ---- */
+  @keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+  @keyframes pulseDot{0%,100%{box-shadow:0 0 0 3px rgba(46,125,79,.14)}50%{box-shadow:0 0 0 7px rgba(46,125,79,.05)}}
+  @keyframes riseIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+  @keyframes sheen{0%{background-position:-140% 0}100%{background-position:240% 0}}
+  .logo{animation:floatY 6.5s ease-in-out infinite}
+  .status .dot{animation:pulseDot 2.8s ease-in-out infinite}
+  .hero > *:not(.logo){animation:riseIn .7s cubic-bezier(.22,.61,.36,1) both}
+  .hero > *:nth-child(2){animation-delay:.05s}
+  .hero > *:nth-child(3){animation-delay:.11s}
+  .hero > *:nth-child(4){animation-delay:.17s}
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s cubic-bezier(.22,.61,.36,1),transform .6s cubic-bezier(.22,.61,.36,1)}
+  .reveal.in{opacity:1;transform:none}
+  .btn,.brow a,.social,.navbtn{will-change:transform}
+  @media(hover:hover){
+    .btn:hover{transform:translateY(-2px);box-shadow:0 20px 34px -22px rgba(20,17,14,.6)}
+    .btn-dark:hover{background:#241f19}
+    .brow a:hover{transform:translateY(-2px);box-shadow:0 16px 28px -22px rgba(20,17,14,.55)}
+    .brow a.dark:hover{background:#241f19}
+    .navbtn:hover{background:var(--ink);color:#FBF6EC;border-color:var(--ink);transform:translateY(-2px)}
+    .social:hover,.cat:hover,.review:hover,.hours:hover,.branch:hover{border-color:rgba(20,17,14,.3)}
+    .copy:hover{background:#F6EFDF}
+  }
+  .btn:active{transform:translateY(0) scale(.99)}
+
+  /* ---- stars in colour ---- */
+  .stars{color:#D9A03B;text-shadow:0 1px 0 rgba(20,17,14,.06)}
+
+  @media(prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+    .reveal{opacity:1;transform:none}
+  }
 </style>
 </head>
 <body>
@@ -177,7 +230,7 @@
     <div class="status" id="status"><span class="dot"></span><span id="statusText">المواعيد</span></div>
 
     <a class="btn btn-dark" href="#menu">
-      <span>المنيو<span class="hint">٨٢ صنف بالأسعار</span></span>
+      <span>المنيو<span class="hint">منيو كوبا · ١٤ صفحة</span></span>
       <span class="chev">↓</span>
     </a>
   </div>
@@ -240,10 +293,40 @@
     <p class="note">تقدر تنسخ اللينك وتبعته على واتساب، أو تفتحه من اللينك اللي في البايو.</p>
   </section>
 
-  <section>
-    <div class="label" id="menu">المنيو</div>
-    <p class="menu-note">٨٢ صنف في ١١ قسم، والأسعار بالجنيه زي ما هي على المنيو.</p>
-    <div class="cats">
+  <section id="menu">
+    <div class="label">المنيو</div>
+    <p class="menu-note">منيو كوبا الأصلي، ١٤ صفحة. اسحب على جنب أو استخدم الأسهم تقلب براحتك.</p>
+
+    <div class="swiper">
+      <div class="track" id="track">
+        <figure class="slide"><img src="https://lh3.googleusercontent.com/d/12gLLBeiKv-SFB8K8qKOhMkFJGuRK6bfp=w1600" alt="صفحة ١ من منيو كوبا" width="1200" height="1801" loading="lazy" decoding="async"></figure>
+        <figure class="slide"><img src="https://lh3.googleusercontent.com/d/1cP8HGvsLN8bPkqtgbhiMaibuYmvGXP2i=w1600" alt="صفحة ٢ من منيو كوبا" width="1200" height="1801" loading="lazy" decoding="async"></figure>
+        <figure class="slide"><img src="https://lh3.googleusercontent.com/d/1O6q9xxK0wjMWtIZVZ49g0IPpOG9Jpc2y=w1600" alt="صفحة ٣ من منيو كوبا" width="1200" height="1801" loading="lazy" decoding="async"></figure>
+        <figure class="slide"><img src="https://lh3.googleusercontent.com/d/1dCbj4M7mE6QNuptcL2eFDPqqkrebXia3=w1600" alt="صفحة ٤ من منيو كوبا" width="1200" height="1801" loading="lazy" decoding="async"></figure>
+        <figure class="slide"><img src="https://lh3.googleusercontent.com/d/1vkUPkFeI8rIVBql_Lm2IzDUj47AfYVuU=w1600" alt="صفحة ٥ من منيو كوبا" width="1200" height="1801" loading="lazy" decoding="async"></figure>
+        <figure class="slide"><img src="https://lh3.googleusercontent.com/d/1lKdIHkCOO2UTUgK64dwbBeEDbG8LzSkd=w1600" alt="صفحة ٦ من منيو كوبا" width="1200" height="1801" loading="lazy" decoding="async"></figure>
+        <figure class="slide"><img src="https://lh3.googleusercontent.com/d/1Zohr5Fu-shmuHgCILNI-3HJ6S2eQXZmP=w1600" alt="صفحة ٧ من منيو كوبا" width="1200" height="1801" loading="lazy" decoding="async"></figure>
+        <figure class="slide"><img src="https://lh3.googleusercontent.com/d/1ZDtRe6uZm9kvfbR8JH0bNWaCCOU_wn4K=w1600" alt="صفحة ٨ من منيو كوبا" width="1200" height="1801" loading="lazy" decoding="async"></figure>
+        <figure class="slide"><img src="https://lh3.googleusercontent.com/d/1WYilrhGXR_obsmMluKNECQ1Y4sfOA6WT=w1600" alt="صفحة ٩ من منيو كوبا" width="1200" height="1801" loading="lazy" decoding="async"></figure>
+        <figure class="slide"><img src="https://lh3.googleusercontent.com/d/1WPkVVfP25LJ_OZ1Cu-cb4aJX0xcqG-ch=w1600" alt="صفحة ١٠ من منيو كوبا" width="1200" height="1801" loading="lazy" decoding="async"></figure>
+        <figure class="slide"><img src="https://lh3.googleusercontent.com/d/1xLSCIKNt5pd1RA_Pk1NAPlT18alhjQSS=w1600" alt="صفحة ١١ من منيو كوبا" width="1200" height="1801" loading="lazy" decoding="async"></figure>
+        <figure class="slide"><img src="https://lh3.googleusercontent.com/d/1daOUfluRH96nXhqbK8CqFjlT9zx9A6Kw=w1600" alt="صفحة ١٢ من منيو كوبا" width="1200" height="1801" loading="lazy" decoding="async"></figure>
+        <figure class="slide"><img src="https://lh3.googleusercontent.com/d/1Lj1giu_fNg-b9xNZLZQFCOj56L2SfXSA=w1600" alt="صفحة ١٣ من منيو كوبا" width="1200" height="1801" loading="lazy" decoding="async"></figure>
+        <figure class="slide"><img src="https://lh3.googleusercontent.com/d/1XajtXVkFirEX5aJiNWG71sfYV55u-zY-=w1600" alt="صفحة ١٤ من منيو كوبا" width="1200" height="1801" loading="lazy" decoding="async"></figure>
+      </div>
+    </div>
+    <div class="swipe-ui">
+      <button type="button" class="navbtn" id="prevBtn" aria-label="الصفحة السابقة">›</button>
+      <span class="pageno"><b id="pageNo">١</b><i>/</i>١٤</span>
+      <button type="button" class="navbtn" id="nextBtn" aria-label="الصفحة التالية">‹</button>
+    </div>
+
+    <p class="menu-alt">أو افتح <a href="https://drive.google.com/file/d/15aD5I2a8PdfydgZztRl_s0RkN8Z1oFih/view?usp=sharing" target="_blank" rel="noopener">المنيو PDF</a> كامل.</p>
+
+    <details class="orig">
+      <summary>الأسعار مكتوبة (٨٢ صنف)</summary>
+      <div class="cats">
+
     <div class="cat">
       <div class="cat-head"><h3>HOT DRINKS</h3><span class="cat-n">١٤ صنف</span></div>
       <ul class="items">
@@ -381,27 +464,8 @@
         <li><span class="nm">MIX COLD CUTS</span><span class="dots"></span><span class="pr">160<span>ج.م</span></span></li>
       </ul>
     </div>
-    </div>
-
-    <details class="orig">
-      <summary>المنيو الأصلي بالصور</summary>
-      <div class="menu-wrap">
-      <img src="https://lh3.googleusercontent.com/d/12gLLBeiKv-SFB8K8qKOhMkFJGuRK6bfp=w1200" alt="صفحة 1 من منيو كوبا" loading="lazy" width="1200" height="1801">
-      <img src="https://lh3.googleusercontent.com/d/1cP8HGvsLN8bPkqtgbhiMaibuYmvGXP2i=w1200" alt="صفحة 2 من منيو كوبا" loading="lazy" width="1200" height="1801">
-      <img src="https://lh3.googleusercontent.com/d/1O6q9xxK0wjMWtIZVZ49g0IPpOG9Jpc2y=w1200" alt="صفحة 3 من منيو كوبا" loading="lazy" width="1200" height="1801">
-      <img src="https://lh3.googleusercontent.com/d/1dCbj4M7mE6QNuptcL2eFDPqqkrebXia3=w1200" alt="صفحة 4 من منيو كوبا" loading="lazy" width="1200" height="1801">
-      <img src="https://lh3.googleusercontent.com/d/1vkUPkFeI8rIVBql_Lm2IzDUj47AfYVuU=w1200" alt="صفحة 5 من منيو كوبا" loading="lazy" width="1200" height="1801">
-      <img src="https://lh3.googleusercontent.com/d/1lKdIHkCOO2UTUgK64dwbBeEDbG8LzSkd=w1200" alt="صفحة 6 من منيو كوبا" loading="lazy" width="1200" height="1801">
-      <img src="https://lh3.googleusercontent.com/d/1Zohr5Fu-shmuHgCILNI-3HJ6S2eQXZmP=w1200" alt="صفحة 7 من منيو كوبا" loading="lazy" width="1200" height="1801">
-      <img src="https://lh3.googleusercontent.com/d/1ZDtRe6uZm9kvfbR8JH0bNWaCCOU_wn4K=w1200" alt="صفحة 8 من منيو كوبا" loading="lazy" width="1200" height="1801">
-      <img src="https://lh3.googleusercontent.com/d/1WYilrhGXR_obsmMluKNECQ1Y4sfOA6WT=w1200" alt="صفحة 9 من منيو كوبا" loading="lazy" width="1200" height="1801">
-      <img src="https://lh3.googleusercontent.com/d/1WPkVVfP25LJ_OZ1Cu-cb4aJX0xcqG-ch=w1200" alt="صفحة 10 من منيو كوبا" loading="lazy" width="1200" height="1801">
-      <img src="https://lh3.googleusercontent.com/d/1xLSCIKNt5pd1RA_Pk1NAPlT18alhjQSS=w1200" alt="صفحة 11 من منيو كوبا" loading="lazy" width="1200" height="1801">
-      <img src="https://lh3.googleusercontent.com/d/1daOUfluRH96nXhqbK8CqFjlT9zx9A6Kw=w1200" alt="صفحة 12 من منيو كوبا" loading="lazy" width="1200" height="1801">
-      <img src="https://lh3.googleusercontent.com/d/1Lj1giu_fNg-b9xNZLZQFCOj56L2SfXSA=w1200" alt="صفحة 13 من منيو كوبا" loading="lazy" width="1200" height="1801">
-      <img src="https://lh3.googleusercontent.com/d/1XajtXVkFirEX5aJiNWG71sfYV55u-zY-=w1200" alt="صفحة 14 من منيو كوبا" loading="lazy" width="1200" height="1801">
+    
       </div>
-      <p class="menu-alt">أو افتح <a href="https://drive.google.com/file/d/15aD5I2a8PdfydgZztRl_s0RkN8Z1oFih/view?usp=sharing" target="_blank" rel="noopener">المنيو PDF</a>.</p>
     </details>
   </section>
 
@@ -447,6 +511,54 @@
       navigator.clipboard.writeText(location.href).then(function(){ showToast("اتنسخ اللينك"); }, legacy);
     } else { legacy(); }
   });
+})();
+</script>
+<script>
+(function(){
+  var track = document.getElementById('track');
+  var pageNo = document.getElementById('pageNo');
+  if (track && pageNo) {
+    var slides = track.children.length;
+    var arD = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+    function toAr(n){ return String(n).split('').map(function(d){ return arD[+d]; }).join(''); }
+    function current(){
+      var c = track.getBoundingClientRect().left + track.clientWidth / 2, best = 0, bd = 1e9;
+      for (var i = 0; i < slides; i++) {
+        var r = track.children[i].getBoundingClientRect();
+        var d = Math.abs(r.left + r.width / 2 - c);
+        if (d < bd) { bd = d; best = i; }
+      }
+      return best;
+    }
+    function sync(){ pageNo.textContent = toAr(current() + 1); }
+    var raf = 0;
+    track.addEventListener('scroll', function(){
+      if (raf) return;
+      raf = requestAnimationFrame(function(){ raf = 0; sync(); });
+    }, {passive:true});
+    function go(step){
+      var i = Math.min(slides - 1, Math.max(0, current() + step));
+      var el = track.children[i];
+      if (el) el.scrollIntoView({behavior:'smooth', inline:'center', block:'nearest'});
+      pageNo.textContent = toAr(i + 1);
+    }
+    document.getElementById('nextBtn').addEventListener('click', function(){ go(1); });
+    document.getElementById('prevBtn').addEventListener('click', function(){ go(-1); });
+    sync();
+  }
+
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, {rootMargin:'0px 0px -6% 0px', threshold:0.05});
+    [].slice.call(document.querySelectorAll('main > section, .review, .hours, .branch')).forEach(function(el){
+      if (el.classList.contains('hero')) return;
+      el.classList.add('reveal');
+      io.observe(el);
+    });
+  }
 })();
 </script>
 </body>
