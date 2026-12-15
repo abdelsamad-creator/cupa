@@ -162,8 +162,11 @@
   }
   footer .f-latin{font-family:'Montserrat',Arial,sans-serif;font-size:12px;letter-spacing:3.4px;color:var(--ink);display:block;margin-bottom:2px}
   .credit{margin-top:16px;padding-top:0}
-  .credit .cr-ar{display:block;font-size:10.5px;font-weight:700;color:var(--ink-soft);opacity:.8;letter-spacing:0}
-  .credit .cr-en{display:block;font-family:'Montserrat',Arial,sans-serif;font-size:8.5px;letter-spacing:1.7px;color:var(--ink-soft);opacity:.62;margin-top:3px;direction:ltr}
+  .credit a{display:inline-block;text-decoration:none;color:var(--ink-soft);-webkit-tap-highlight-color:transparent}
+  .credit .cr-ar{display:block;font-size:10.5px;font-weight:700;opacity:.8;letter-spacing:0}
+  .credit .cr-en{display:block;font-family:'Montserrat',Arial,sans-serif;font-size:8.5px;letter-spacing:1.7px;opacity:.62;margin-top:3px;direction:ltr}
+  .credit a:hover .cr-ar,.credit a:active .cr-ar{opacity:1;color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+  .credit a:hover .cr-en,.credit a:active .cr-en{opacity:.9;color:var(--ink)}
 
   /* ---- menu swiper ---- */
   .swiper{
@@ -365,7 +368,7 @@
     <span class="f-latin">CUPA</span>
     <span class="f-en">CAIRO · EGYPT</span>
     <span class="f-ar">القاهرة · مصر</span>
-    <div class="credit"><span class="cr-ar">صُنع بواسطة TAP &amp; SCAN</span><span class="cr-en">Made by TAP &amp; SCAN</span></div>
+    <div class="credit"><a href="https://tap-and-scan-cards.pages.dev/" target="_blank" rel="noopener"><span class="cr-ar">صُنع بواسطة TAP &amp; SCAN</span><span class="cr-en">Made by TAP &amp; SCAN</span></a></div>
   </footer>
 
 </main>
