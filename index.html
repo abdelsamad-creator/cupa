@@ -226,7 +226,7 @@
   <section>
     <div class="label">المواعيد</div>
     <div class="hours">
-      <div class="hours-big"><span>٨:٠٠ ص</span><i>–</i><span>١:٠٠ ص</span></div>
+      <div class="hours-big"><span>٨ صباحًا</span><i>–</i><span>١ صباحًا</span></div>
       <div class="hours-sub">كل أيام الأسبوع · بتوقيت القاهرة</div>
     </div>
   </section>
@@ -424,8 +424,8 @@
   var open = minutes >= 8*60 || minutes < 60;
   var statusEl = document.getElementById("status");
   var textEl = document.getElementById("statusText");
-  if (open){ textEl.textContent = "مفتوح دلوقتي · لحد ١:٠٠ ص"; }
-  else { statusEl.classList.add("closed"); textEl.textContent = "مقفول دلوقتي · يفتح ٨:٠٠ الصبح"; }
+  if (open){ textEl.textContent = "مفتوح دلوقتي · لحد ١ صباحًا"; }
+  else { statusEl.classList.add("closed"); textEl.textContent = "مقفول دلوقتي · يفتح ٨ صباحًا"; }
 
   var copyBtn = document.getElementById("copyBtn");
   var toast = document.getElementById("toast");
