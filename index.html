@@ -247,8 +247,19 @@
   .mo-track::-webkit-scrollbar{display:none}
   .mo-slide{
     flex:0 0 100%;margin:0;display:flex;align-items:center;justify-content:center;
-    scroll-snap-align:center;scroll-snap-stop:always;padding:0 8px;
+    scroll-snap-align:center;scroll-snap-stop:always;padding:0 8px;position:relative;
   }
+  .mo-slide::before{
+    content:"";position:absolute;inset:0;margin:auto;width:26px;height:26px;border-radius:50%;
+    border:2px solid rgba(20,17,14,.14);border-top-color:var(--ink);
+    animation:moSpin .8s linear infinite;
+  }
+  .mo-slide.ok::before{display:none}
+  .mo-slide.err::before{
+    content:"تعذر تحميل الصفحة";animation:none;border:0;width:auto;height:auto;inset:0;
+    display:grid;place-items:center;font-size:12.5px;font-weight:700;color:var(--ink-soft);
+  }
+  @keyframes moSpin{to{transform:rotate(360deg)}}
   .mo-slide img{
     max-width:100%;max-height:100%;width:auto;height:auto;display:block;background:#fff;
     border-radius:10px;box-shadow:0 20px 44px -30px rgba(20,17,14,.65);
@@ -479,6 +490,14 @@
       else if (location.hash === '#menu') history.replaceState(null, '', location.pathname + location.search);
     }
   }
+  [].slice.call(overlay.querySelectorAll('.mo-slide img')).forEach(function(img){
+    var slide = img.parentNode;
+    function ok(){ slide.classList.add('ok'); slide.classList.remove('err'); }
+    function bad(){ slide.classList.add('err'); }
+    if (img.complete && img.naturalWidth) ok();
+    img.addEventListener('load', ok);
+    img.addEventListener('error', bad);
+  });
   btn.addEventListener('click', function(e){ e.preventDefault(); openMenu(); });
   closeBtn.addEventListener('click', function(){ closeMenu(false); });
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape' || e.keyCode === 27) closeMenu(false); });
