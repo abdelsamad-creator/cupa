@@ -219,6 +219,42 @@
     *{animation:none!important;transition:none!important}
     .reveal{opacity:1;transform:none}
   }
+
+  /* ---- menu overlay ---- */
+  .menu-overlay{
+    position:fixed;inset:0;z-index:80;display:flex;flex-direction:column;background:var(--paper);
+    padding:calc(env(safe-area-inset-top,0px) + 10px) 0 calc(env(safe-area-inset-bottom,0px) + 12px);
+    opacity:0;transition:opacity .26s ease;
+  }
+  .menu-overlay.in{opacity:1}
+  .menu-overlay[hidden]{display:none}
+  html.mo-lock,html.mo-lock body{overflow:hidden}
+  .mo-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 16px 10px}
+  .mo-close{
+    width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);
+    font-size:17px;font-weight:700;cursor:pointer;display:grid;place-items:center;font-family:inherit;
+    transition:transform .18s ease,background .18s ease,color .18s ease;
+  }
+  .mo-close:active{transform:scale(.94)}
+  @media(hover:hover){.mo-close:hover{background:var(--ink);color:#FBF6EC;border-color:var(--ink)}}
+  .mo-title{font-size:14px;font-weight:800;color:var(--ink)}
+  .mo-count{font-size:12.5px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;min-width:56px;text-align:center}
+  .mo-count i{font-style:normal;color:#B3AA99;margin:0 4px;font-weight:600}
+  .mo-track{
+    flex:1;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;
+    -webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior:contain;
+  }
+  .mo-track::-webkit-scrollbar{display:none}
+  .mo-slide{
+    flex:0 0 100%;margin:0;display:flex;align-items:center;justify-content:center;
+    scroll-snap-align:center;scroll-snap-stop:always;padding:0 8px;
+  }
+  .mo-slide img{
+    max-width:100%;max-height:100%;width:auto;height:auto;display:block;background:#fff;
+    border-radius:10px;box-shadow:0 20px 44px -30px rgba(20,17,14,.65);
+  }
+  .mo-foot{display:flex;align-items:center;justify-content:center;gap:14px;padding:12px 16px 0}
+  .mo-pdf{font-size:12.5px;font-weight:700;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:2px}
 </style>
 </head>
 <body>
@@ -229,10 +265,10 @@
     <p class="tagline">كافيه <i>·</i> كوربة، مصر الجديدة <i>·</i> مدينة نصر</p>
     <div class="status" id="status"><span class="dot"></span><span id="statusText">المواعيد</span></div>
 
-    <a class="btn btn-dark" href="#menu">
+    <button class="btn btn-dark" type="button" id="menuBtn" aria-haspopup="dialog" aria-controls="menuOverlay">
       <span>المنيو<span class="hint">منيو كوبا · ١٤ صفحة</span></span>
-      <span class="chev">↓</span>
-    </a>
+      <span class="chev">↗</span>
+    </button>
   </div>
 
   <div class="review">
@@ -293,182 +329,6 @@
     <p class="note">تقدر تنسخ اللينك وتبعته على واتساب، أو تفتحه من اللينك اللي في البايو.</p>
   </section>
 
-  <section id="menu">
-    <div class="label">المنيو</div>
-    <p class="menu-note">منيو كوبا الأصلي، ١٤ صفحة. اسحب على جنب أو استخدم الأسهم تقلب براحتك.</p>
-
-    <div class="swiper">
-      <div class="track" id="track">
-        <figure class="slide"><img src="https://lh3.googleusercontent.com/d/12gLLBeiKv-SFB8K8qKOhMkFJGuRK6bfp=w1600" alt="صفحة ١ من منيو كوبا" width="1200" height="1801" loading="lazy" decoding="async"></figure>
-        <figure class="slide"><img src="https://lh3.googleusercontent.com/d/1cP8HGvsLN8bPkqtgbhiMaibuYmvGXP2i=w1600" alt="صفحة ٢ من منيو كوبا" width="1200" height="1801" loading="lazy" decoding="async"></figure>
-        <figure class="slide"><img src="https://lh3.googleusercontent.com/d/1O6q9xxK0wjMWtIZVZ49g0IPpOG9Jpc2y=w1600" alt="صفحة ٣ من منيو كوبا" width="1200" height="1801" loading="lazy" decoding="async"></figure>
-        <figure class="slide"><img src="https://lh3.googleusercontent.com/d/1dCbj4M7mE6QNuptcL2eFDPqqkrebXia3=w1600" alt="صفحة ٤ من منيو كوبا" width="1200" height="1801" loading="lazy" decoding="async"></figure>
-        <figure class="slide"><img src="https://lh3.googleusercontent.com/d/1vkUPkFeI8rIVBql_Lm2IzDUj47AfYVuU=w1600" alt="صفحة ٥ من منيو كوبا" width="1200" height="1801" loading="lazy" decoding="async"></figure>
-        <figure class="slide"><img src="https://lh3.googleusercontent.com/d/1lKdIHkCOO2UTUgK64dwbBeEDbG8LzSkd=w1600" alt="صفحة ٦ من منيو كوبا" width="1200" height="1801" loading="lazy" decoding="async"></figure>
-        <figure class="slide"><img src="https://lh3.googleusercontent.com/d/1Zohr5Fu-shmuHgCILNI-3HJ6S2eQXZmP=w1600" alt="صفحة ٧ من منيو كوبا" width="1200" height="1801" loading="lazy" decoding="async"></figure>
-        <figure class="slide"><img src="https://lh3.googleusercontent.com/d/1ZDtRe6uZm9kvfbR8JH0bNWaCCOU_wn4K=w1600" alt="صفحة ٨ من منيو كوبا" width="1200" height="1801" loading="lazy" decoding="async"></figure>
-        <figure class="slide"><img src="https://lh3.googleusercontent.com/d/1WYilrhGXR_obsmMluKNECQ1Y4sfOA6WT=w1600" alt="صفحة ٩ من منيو كوبا" width="1200" height="1801" loading="lazy" decoding="async"></figure>
-        <figure class="slide"><img src="https://lh3.googleusercontent.com/d/1WPkVVfP25LJ_OZ1Cu-cb4aJX0xcqG-ch=w1600" alt="صفحة ١٠ من منيو كوبا" width="1200" height="1801" loading="lazy" decoding="async"></figure>
-        <figure class="slide"><img src="https://lh3.googleusercontent.com/d/1xLSCIKNt5pd1RA_Pk1NAPlT18alhjQSS=w1600" alt="صفحة ١١ من منيو كوبا" width="1200" height="1801" loading="lazy" decoding="async"></figure>
-        <figure class="slide"><img src="https://lh3.googleusercontent.com/d/1daOUfluRH96nXhqbK8CqFjlT9zx9A6Kw=w1600" alt="صفحة ١٢ من منيو كوبا" width="1200" height="1801" loading="lazy" decoding="async"></figure>
-        <figure class="slide"><img src="https://lh3.googleusercontent.com/d/1Lj1giu_fNg-b9xNZLZQFCOj56L2SfXSA=w1600" alt="صفحة ١٣ من منيو كوبا" width="1200" height="1801" loading="lazy" decoding="async"></figure>
-        <figure class="slide"><img src="https://lh3.googleusercontent.com/d/1XajtXVkFirEX5aJiNWG71sfYV55u-zY-=w1600" alt="صفحة ١٤ من منيو كوبا" width="1200" height="1801" loading="lazy" decoding="async"></figure>
-      </div>
-    </div>
-    <div class="swipe-ui">
-      <button type="button" class="navbtn" id="prevBtn" aria-label="الصفحة السابقة">›</button>
-      <span class="pageno"><b id="pageNo">١</b><i>/</i>١٤</span>
-      <button type="button" class="navbtn" id="nextBtn" aria-label="الصفحة التالية">‹</button>
-    </div>
-
-    <p class="menu-alt">أو افتح <a href="https://drive.google.com/file/d/15aD5I2a8PdfydgZztRl_s0RkN8Z1oFih/view?usp=sharing" target="_blank" rel="noopener">المنيو PDF</a> كامل.</p>
-
-    <details class="orig">
-      <summary>الأسعار مكتوبة (٨٢ صنف)</summary>
-      <div class="cats">
-
-    <div class="cat">
-      <div class="cat-head"><h3>HOT DRINKS</h3><span class="cat-n">١٤ صنف</span></div>
-      <ul class="items">
-        <li><span class="nm">AMERICANO</span><span class="dots"></span><span class="pr">100<span>ج.م</span></span></li>
-        <li><span class="nm">ESPRESSO</span><span class="dots"></span><span class="pr">85<span>ج.م</span></span></li>
-        <li><span class="nm">MACCHIATO</span><span class="dots"></span><span class="pr">90<span>ج.م</span></span></li>
-        <li><span class="nm">V60 HOT</span><span class="dots"></span><span class="pr">200<span>ج.م</span></span></li>
-        <li><span class="nm">MOCHA HOT</span><span class="dots"></span><span class="pr">130<span>ج.م</span></span></li>
-        <li><span class="nm">FLAT WHITE</span><span class="dots"></span><span class="pr">100<span>ج.م</span></span></li>
-        <li><span class="nm">CAPPUCCINO</span><span class="dots"></span><span class="pr">125<span>ج.م</span></span></li>
-        <li><span class="nm">CARAMEL MACCHIATO</span><span class="dots"></span><span class="pr">140<span>ج.م</span></span></li>
-        <li><span class="nm">CLOUD LATTE</span><span class="dots"></span><span class="pr">150<span>ج.م</span></span></li>
-        <li><span class="nm">WHITE MOCHA</span><span class="dots"></span><span class="pr">140<span>ج.م</span></span></li>
-        <li><span class="nm">DIRTY ESPRESSO</span><span class="dots"></span><span class="pr">160<span>ج.م</span></span></li>
-        <li><span class="nm">LATTE HOT</span><span class="dots"></span><span class="pr">125<span>ج.م</span></span></li>
-        <li><span class="nm">CORTADO</span><span class="dots"></span><span class="pr">95<span>ج.م</span></span></li>
-        <li><span class="nm">SPANISH LATTE</span><span class="dots"></span><span class="pr">140<span>ج.م</span></span></li>
-      </ul>
-    </div>
-    <div class="cat">
-      <div class="cat-head"><h3>ICE CUBES COFFEE</h3><span class="cat-n">١٠ صنف</span></div>
-      <ul class="items">
-        <li><span class="nm">ICED V60</span><span class="dots"></span><span class="pr">200<span>ج.م</span></span></li>
-        <li><span class="nm">ICED MOCHA DARK</span><span class="dots"></span><span class="pr">140<span>ج.م</span></span></li>
-        <li><span class="nm">ICED LATTE</span><span class="dots"></span><span class="pr">125<span>ج.م</span></span></li>
-        <li><span class="nm">ICED WHITE MOCHA</span><span class="dots"></span><span class="pr">140<span>ج.م</span></span></li>
-        <li><span class="nm">CLOUD ICED LATTE</span><span class="dots"></span><span class="pr">150<span>ج.م</span></span></li>
-        <li><span class="nm">ICED AMERICANO</span><span class="dots"></span><span class="pr">100<span>ج.م</span></span></li>
-        <li><span class="nm">ICED SPANISH LATTE</span><span class="dots"></span><span class="pr">150<span>ج.م</span></span></li>
-        <li><span class="nm">ICED VANILLA SHAKEN</span><span class="dots"></span><span class="pr">140<span>ج.م</span></span></li>
-        <li><span class="nm">ICED CARAMEL MACCHIATO</span><span class="dots"></span><span class="pr">140<span>ج.م</span></span></li>
-        <li><span class="nm">ICED SALTED CARAMEL LATTE</span><span class="dots"></span><span class="pr">140<span>ج.م</span></span></li>
-      </ul>
-    </div>
-    <div class="cat">
-      <div class="cat-head"><h3>FRAPPÉ</h3><span class="cat-n">٧ صنف</span></div>
-      <ul class="items">
-        <li><span class="nm">MOCHA FRAPPÉ</span><span class="dots"></span><span class="pr">145<span>ج.م</span></span></li>
-        <li><span class="nm">COFFEE FRAPPÉ</span><span class="dots"></span><span class="pr">145<span>ج.م</span></span></li>
-        <li><span class="nm">CLOUD FRAPPÉ</span><span class="dots"></span><span class="pr">150<span>ج.م</span></span></li>
-        <li><span class="nm">SPANISH FRAPPÉ</span><span class="dots"></span><span class="pr">165<span>ج.م</span></span></li>
-        <li><span class="nm">WHITE MOCHA FRAPPÉ</span><span class="dots"></span><span class="pr">150<span>ج.م</span></span></li>
-        <li><span class="nm">CARAMEL FRAPPÉ</span><span class="dots"></span><span class="pr">155<span>ج.م</span></span></li>
-        <li><span class="nm">SALTED CARAMEL FRAPPÉ</span><span class="dots"></span><span class="pr">150<span>ج.م</span></span></li>
-      </ul>
-    </div>
-    <div class="cat">
-      <div class="cat-head"><h3>MATCHA</h3><span class="cat-n">٧ صنف</span></div>
-      <ul class="items">
-        <li><span class="nm">MATCHA LATTE HOT</span><span class="dots"></span><span class="pr">125<span>ج.م</span></span></li>
-        <li><span class="nm">MATCHA FRAPPÉ</span><span class="dots"></span><span class="pr">130<span>ج.م</span></span></li>
-        <li><span class="nm">ICED MATCHA LATTE</span><span class="dots"></span><span class="pr">125<span>ج.م</span></span></li>
-        <li><span class="nm">MATCHA CLOUD</span><span class="dots"></span><span class="pr">150<span>ج.م</span></span></li>
-        <li><span class="nm">MANGO MATCHA FRAPPÉ</span><span class="dots"></span><span class="pr">145<span>ج.م</span></span></li>
-        <li><span class="nm">PEACH MATCHA FRAPPÉ</span><span class="dots"></span><span class="pr">145<span>ج.م</span></span></li>
-        <li><span class="nm">STRAWBERRY MATCHA FRAPPÉ</span><span class="dots"></span><span class="pr">145<span>ج.م</span></span></li>
-      </ul>
-    </div>
-    <div class="cat">
-      <div class="cat-head"><h3>NON COFFEE</h3><span class="cat-n">٨ صنف</span></div>
-      <ul class="items">
-        <li><span class="nm">ICE TEA PEACH</span><span class="dots"></span><span class="pr">110<span>ج.م</span></span></li>
-        <li><span class="nm">HOT CHOCOLATE</span><span class="dots"></span><span class="pr">150<span>ج.م</span></span></li>
-        <li><span class="nm">FLORIDA</span><span class="dots"></span><span class="pr">140<span>ج.م</span></span></li>
-        <li><span class="nm">STRAWBERRY FEROO</span><span class="dots"></span><span class="pr">140<span>ج.م</span></span></li>
-        <li><span class="nm">ORANGE JUICE</span><span class="dots"></span><span class="pr">80<span>ج.م</span></span></li>
-        <li><span class="nm">MANGO JUICE</span><span class="dots"></span><span class="pr">90<span>ج.م</span></span></li>
-        <li><span class="nm">STRAWBERRY JUICE</span><span class="dots"></span><span class="pr">80<span>ج.م</span></span></li>
-        <li><span class="nm">RED BULL</span><span class="dots"></span><span class="pr">130<span>ج.م</span></span></li>
-      </ul>
-    </div>
-    <div class="cat">
-      <div class="cat-head"><h3>MOJITO</h3><span class="cat-n">٦ صنف</span></div>
-      <ul class="items">
-        <li><span class="nm">PASSION FRUIT MOJITO</span><span class="dots"></span><span class="pr">140<span>ج.م</span></span></li>
-        <li><span class="nm">BLUE OCEAN MOJITO</span><span class="dots"></span><span class="pr">140<span>ج.م</span></span></li>
-        <li><span class="nm">STRAWBERRY MOJITO</span><span class="dots"></span><span class="pr">140<span>ج.م</span></span></li>
-        <li><span class="nm">RED BULL MOJITO</span><span class="dots"></span><span class="pr">130<span>ج.م</span></span></li>
-        <li><span class="nm">BLUEBERRY MOJITO</span><span class="dots"></span><span class="pr">140<span>ج.م</span></span></li>
-        <li><span class="nm">VISKI</span><span class="dots"></span><span class="pr">150<span>ج.م</span></span></li>
-      </ul>
-    </div>
-    <div class="cat">
-      <div class="cat-head"><h3>MILKSHAKE</h3><span class="cat-n">٥ صنف</span></div>
-      <ul class="items">
-        <li><span class="nm">BLUEBERRY MILKSHAKE</span><span class="dots"></span><span class="pr">150<span>ج.م</span></span></li>
-        <li><span class="nm">STRAWBERRY MILKSHAKE</span><span class="dots"></span><span class="pr">140<span>ج.م</span></span></li>
-        <li><span class="nm">CHOCOLATE MILKSHAKE</span><span class="dots"></span><span class="pr">140<span>ج.م</span></span></li>
-        <li><span class="nm">VANILLA MILKSHAKE</span><span class="dots"></span><span class="pr">140<span>ج.م</span></span></li>
-        <li><span class="nm">CARAMEL MILKSHAKE</span><span class="dots"></span><span class="pr">140<span>ج.م</span></span></li>
-      </ul>
-    </div>
-    <div class="cat">
-      <div class="cat-head"><h3>COOKIES</h3><span class="cat-n">٨ صنف</span></div>
-      <ul class="items">
-        <li><span class="nm">ORIGINAL COOKIES</span><span class="dots"></span><span class="pr">90<span>ج.م</span></span></li>
-        <li><span class="nm">COFFEE COOKIES</span><span class="dots"></span><span class="pr">90<span>ج.م</span></span></li>
-        <li><span class="nm">TRIPLE CHOCOLATE COOKIES</span><span class="dots"></span><span class="pr">90<span>ج.م</span></span></li>
-        <li><span class="nm">RED VELVET COOKIES</span><span class="dots"></span><span class="pr">90<span>ج.م</span></span></li>
-        <li><span class="nm">DUBAI COOKIES</span><span class="dots"></span><span class="pr">90<span>ج.م</span></span></li>
-        <li><span class="nm">LOTUS COOKIES</span><span class="dots"></span><span class="pr">90<span>ج.م</span></span></li>
-        <li><span class="nm">PECAN SALTED CARAMEL</span><span class="dots"></span><span class="pr">90<span>ج.م</span></span></li>
-        <li><span class="nm">HEALTHY OATS COOKIES</span><span class="dots"></span><span class="pr">90<span>ج.م</span></span></li>
-      </ul>
-    </div>
-    <div class="cat">
-      <div class="cat-head"><h3>CROISSANT</h3><span class="cat-n">٥ صنف</span></div>
-      <ul class="items">
-        <li><span class="nm">TURKEY CROISSANT</span><span class="dots"></span><span class="pr">110<span>ج.م</span></span></li>
-        <li><span class="nm">PISTACHIO CROISSANT</span><span class="dots"></span><span class="pr">110<span>ج.م</span></span></li>
-        <li><span class="nm">PLAIN CROISSANT</span><span class="dots"></span><span class="pr">80<span>ج.م</span></span></li>
-        <li><span class="nm">ALMOND CROISSANT</span><span class="dots"></span><span class="pr">110<span>ج.م</span></span></li>
-        <li><span class="nm">PAIN SUISSE</span><span class="dots"></span><span class="pr">100<span>ج.م</span></span></li>
-      </ul>
-    </div>
-    <div class="cat">
-      <div class="cat-head"><h3>DESSERTS</h3><span class="cat-n">٧ صنف</span></div>
-      <ul class="items">
-        <li><span class="nm">FUDGE CAKE</span><span class="dots"></span><span class="pr">145<span>ج.م</span></span></li>
-        <li><span class="nm">CREME BRULEE DANISH</span><span class="dots"></span><span class="pr">130<span>ج.م</span></span></li>
-        <li><span class="nm">DANISH BLUEBERRY</span><span class="dots"></span><span class="pr">130<span>ج.م</span></span></li>
-        <li><span class="nm">CREAMY BUBBLE</span><span class="dots"></span><span class="pr">150<span>ج.م</span></span></li>
-        <li><span class="nm">CREAMY CHEESECAKE</span><span class="dots"></span><span class="pr">165<span>ج.م</span></span></li>
-        <li><span class="nm">TIRAMISU</span><span class="dots"></span><span class="pr">165<span>ج.م</span></span></li>
-        <li><span class="nm">RED VELVET</span><span class="dots"></span><span class="pr">145<span>ج.م</span></span></li>
-      </ul>
-    </div>
-    <div class="cat">
-      <div class="cat-head"><h3>SANDWICHES</h3><span class="cat-n">٥ صنف</span></div>
-      <ul class="items">
-        <li><span class="nm">MIX CHEESE SANDWICH</span><span class="dots"></span><span class="pr">150<span>ج.م</span></span></li>
-        <li><span class="nm">TUNA SANDWICH</span><span class="dots"></span><span class="pr">170<span>ج.م</span></span></li>
-        <li><span class="nm">CHICKEN PESTO</span><span class="dots"></span><span class="pr">150<span>ج.م</span></span></li>
-        <li><span class="nm">ROAST BEEF</span><span class="dots"></span><span class="pr">200<span>ج.م</span></span></li>
-        <li><span class="nm">MIX COLD CUTS</span><span class="dots"></span><span class="pr">160<span>ج.م</span></span></li>
-      </ul>
-    </div>
-    
-      </div>
-    </details>
-  </section>
-
   <footer>
     <span class="f-latin">CUPA</span>
     القاهرة · مصر
@@ -513,6 +373,35 @@
   });
 })();
 </script>
+
+<div class="menu-overlay" id="menuOverlay" hidden role="dialog" aria-modal="true" aria-label="منيو كوبا">
+  <div class="mo-top">
+    <button class="mo-close" type="button" id="menuClose" aria-label="اقفل المنيو">✕</button>
+    <span class="mo-title">المنيو</span>
+    <span class="mo-count"><b id="pageNo">١</b><i>/</i>١٤</span>
+  </div>
+  <div class="mo-track" id="track">
+        <figure class="mo-slide"><img src="https://lh3.googleusercontent.com/d/12gLLBeiKv-SFB8K8qKOhMkFJGuRK6bfp=w1600" alt="صفحة ١ من منيو كوبا" width="1200" height="1801" loading="lazy" decoding="async"></figure>
+        <figure class="mo-slide"><img src="https://lh3.googleusercontent.com/d/1cP8HGvsLN8bPkqtgbhiMaibuYmvGXP2i=w1600" alt="صفحة ٢ من منيو كوبا" width="1200" height="1801" loading="lazy" decoding="async"></figure>
+        <figure class="mo-slide"><img src="https://lh3.googleusercontent.com/d/1O6q9xxK0wjMWtIZVZ49g0IPpOG9Jpc2y=w1600" alt="صفحة ٣ من منيو كوبا" width="1200" height="1801" loading="lazy" decoding="async"></figure>
+        <figure class="mo-slide"><img src="https://lh3.googleusercontent.com/d/1dCbj4M7mE6QNuptcL2eFDPqqkrebXia3=w1600" alt="صفحة ٤ من منيو كوبا" width="1200" height="1801" loading="lazy" decoding="async"></figure>
+        <figure class="mo-slide"><img src="https://lh3.googleusercontent.com/d/1vkUPkFeI8rIVBql_Lm2IzDUj47AfYVuU=w1600" alt="صفحة ٥ من منيو كوبا" width="1200" height="1801" loading="lazy" decoding="async"></figure>
+        <figure class="mo-slide"><img src="https://lh3.googleusercontent.com/d/1lKdIHkCOO2UTUgK64dwbBeEDbG8LzSkd=w1600" alt="صفحة ٦ من منيو كوبا" width="1200" height="1801" loading="lazy" decoding="async"></figure>
+        <figure class="mo-slide"><img src="https://lh3.googleusercontent.com/d/1Zohr5Fu-shmuHgCILNI-3HJ6S2eQXZmP=w1600" alt="صفحة ٧ من منيو كوبا" width="1200" height="1801" loading="lazy" decoding="async"></figure>
+        <figure class="mo-slide"><img src="https://lh3.googleusercontent.com/d/1ZDtRe6uZm9kvfbR8JH0bNWaCCOU_wn4K=w1600" alt="صفحة ٨ من منيو كوبا" width="1200" height="1801" loading="lazy" decoding="async"></figure>
+        <figure class="mo-slide"><img src="https://lh3.googleusercontent.com/d/1WYilrhGXR_obsmMluKNECQ1Y4sfOA6WT=w1600" alt="صفحة ٩ من منيو كوبا" width="1200" height="1801" loading="lazy" decoding="async"></figure>
+        <figure class="mo-slide"><img src="https://lh3.googleusercontent.com/d/1WPkVVfP25LJ_OZ1Cu-cb4aJX0xcqG-ch=w1600" alt="صفحة ١٠ من منيو كوبا" width="1200" height="1801" loading="lazy" decoding="async"></figure>
+        <figure class="mo-slide"><img src="https://lh3.googleusercontent.com/d/1xLSCIKNt5pd1RA_Pk1NAPlT18alhjQSS=w1600" alt="صفحة ١١ من منيو كوبا" width="1200" height="1801" loading="lazy" decoding="async"></figure>
+        <figure class="mo-slide"><img src="https://lh3.googleusercontent.com/d/1daOUfluRH96nXhqbK8CqFjlT9zx9A6Kw=w1600" alt="صفحة ١٢ من منيو كوبا" width="1200" height="1801" loading="lazy" decoding="async"></figure>
+        <figure class="mo-slide"><img src="https://lh3.googleusercontent.com/d/1Lj1giu_fNg-b9xNZLZQFCOj56L2SfXSA=w1600" alt="صفحة ١٣ من منيو كوبا" width="1200" height="1801" loading="lazy" decoding="async"></figure>
+        <figure class="mo-slide"><img src="https://lh3.googleusercontent.com/d/1XajtXVkFirEX5aJiNWG71sfYV55u-zY-=w1600" alt="صفحة ١٤ من منيو كوبا" width="1200" height="1801" loading="lazy" decoding="async"></figure>
+  </div>
+  <div class="mo-foot">
+    <button type="button" class="navbtn" id="prevBtn" aria-label="الصفحة السابقة">›</button>
+    <a class="mo-pdf" href="https://drive.google.com/file/d/15aD5I2a8PdfydgZztRl_s0RkN8Z1oFih/view?usp=sharing" target="_blank" rel="noopener">المنيو PDF كامل</a>
+    <button type="button" class="navbtn" id="nextBtn" aria-label="الصفحة التالية">‹</button>
+  </div>
+</div>
 <script>
 (function(){
   var track = document.getElementById('track');
@@ -559,6 +448,44 @@
       io.observe(el);
     });
   }
+})();
+</script>
+<script>
+(function(){
+  var overlay = document.getElementById('menuOverlay');
+  var btn = document.getElementById('menuBtn');
+  var closeBtn = document.getElementById('menuClose');
+  if (!overlay || !btn || !closeBtn) return;
+  var opened = false;
+  function lock(on){ document.documentElement.classList.toggle('mo-lock', on); }
+  function openMenu(){
+    if (opened) return;
+    opened = true;
+    overlay.hidden = false;
+    lock(true);
+    requestAnimationFrame(function(){ overlay.classList.add('in'); });
+    if (!(history.state && history.state.cupaMenu)) history.pushState({cupaMenu:1}, '', '#menu');
+    var t = document.getElementById('track');
+    if (t) { t.scrollLeft = 0; }
+  }
+  function closeMenu(viaPop){
+    if (!opened) return;
+    opened = false;
+    overlay.classList.remove('in');
+    lock(false);
+    window.setTimeout(function(){ if (!opened) overlay.hidden = true; }, 280);
+    if (!viaPop) {
+      if (history.state && history.state.cupaMenu) history.back();
+      else if (location.hash === '#menu') history.replaceState(null, '', location.pathname + location.search);
+    }
+  }
+  btn.addEventListener('click', function(e){ e.preventDefault(); openMenu(); });
+  closeBtn.addEventListener('click', function(){ closeMenu(false); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' || e.keyCode === 27) closeMenu(false); });
+  window.addEventListener('popstate', function(){ if (opened) closeMenu(true); });
+  [].slice.call(document.querySelectorAll('[data-menu]')).forEach(function(el){
+    el.addEventListener('click', function(e){ e.preventDefault(); openMenu(); });
+  });
 })();
 </script>
 </body>
